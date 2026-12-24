@@ -351,7 +351,7 @@ crop_markup = '''
 <label class="hm-zoom"><span id="hmZoomLabel">تكبير</span><input id="hmCropZoom" type="range" min="1" max="2.5" step="0.05" value="1"></label>
 <button type="button" id="hmCropReset" class="hm-secondary">إعادة ضبط</button><button type="button" id="hmCropApply" class="hm-primary">اعتماد القص وإضافة الصورة</button></div></section></div>
 '''
-if 'id="hmCropModal"' not in s: s=s.replace('</body>',crop_markup+'</body>',1)
+if 'id="hmCropModal"' not in s: s=s.replace('<script>',crop_markup+'<script>',1)
 crop_css = '''
 .speed-control{display:flex;align-items:center;gap:7px;color:#94a3b8;font-size:11px;font-weight:800;white-space:nowrap}.speed-control select{background:#0b1727;color:#f8fafc;border:1px solid rgba(148,163,184,.25);border-radius:9px;padding:7px 9px;font-weight:800}
 .hm-crop-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,8,18,.84);backdrop-filter:blur(12px)}.hm-crop-modal.open{display:flex}
