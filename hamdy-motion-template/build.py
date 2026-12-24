@@ -441,3 +441,58 @@ s = s.replace("t += Math.min(0.08, (ts - lastTs) / 1000);", "t += Math.min(0.08,
 s = s.replace("const bouncePhase = (sceneElapsed / 0.72) % 1;", "const bouncePhase = (sceneElapsed / 0.58) % 1;", 1)
 s = s.replace("dotY -= bounceArc * 38;", "dotY -= bounceArc * 50;", 1)
 p.write_text(s, encoding='utf-8')
+
+
+# V20.1: complete remaining translations and keep soundtrack speed aligned.
+p = root/'index.html'
+s = p.read_text(encoding='utf-8')
+extra = r"""
+<script id="v201-i18n">
+(function(){
+const $=id=>document.getElementById(id),prior=window.setLang;
+const pairs={
+'استوديو القالب V18':'Hamdy Motion Studio','العربية':'Arabic','استعادة صورة حمدي':'Restore Default Portrait',
+'الهوية والنص الافتتاحي':'Identity & Opening Text','النمو، الأدوات، والختام':'Growth, Tools & Closing',
+'بطاقات الأعمال الأربع (المشهد الثالث)':'Four Work Cards (Scene 3)','البطاقة 1':'Card 1','البطاقة 2':'Card 2','البطاقة 3':'Card 3','البطاقة 4':'Card 4',
+'مصفوفة الأنظمة (المشهد الرابع)':'Systems Matrix (Scene 4)','محتوى البطاقات المنقسمة':'Split Card Content (comma-separated)',
+'نصوص مراحل البكسلات / المصفوفة (المشهد السابع)':'Pixel Matrix Text (Scene 7)','المرحلة 1':'Stage 1','المرحلة 2':'Stage 2','المرحلة 3':'Stage 3','المرحلة 4':'Stage 4',
+'دقة البكسلات (':'Pixel Size (','تباين البورتريه (':'Portrait Contrast (',
+'في نمط البكسلات، يُرسم كل بكسل بحجم يتناسب مع إضاءة الصورة وتباينها (تماماً مثل الفيديو المرجعي وفيديو V16) مع إزالة الخلفية الفاتحة تلقائياً عند رفع صورة بخلفية بيضاء، ودون قصّ أي جزء من الصورة.':'In halftone mode, dot size responds to image brightness and contrast. Bright backgrounds are softened automatically. The original image is never cropped unless you choose to crop it.',
+'لوحات ألوان هويات بصرية باردة وعصرية':'Cool & Modern Brand Palettes','تخصيص الألوان يدوياً':'Manual Color Customization','شكل النقطة المتحركة داخل الفيديو (بدون شعارك)':'Motion Dot Shape (No Logo)',
+'الصوت والمزامنة':'Audio & Sync','الإيقاع المرجعي (31.16s مزامن)':'Reference Rhythm (31.16s synced)','رفع صوتك الخاص (MP3 / WAV)':'Upload Your Audio (MP3 / WAV)','كتم الصوت':'Mute Audio',
+'إظهار مؤشر نبض الصوت (Equalizer)':'Show Audio Equalizer','إظهار الشبكة المعمارية في المشاهد الفاتحة':'Show Grid in Light Scenes',
+'سنوات في التصميم':'Years of Design','مصمم جرافيكي • هويات • 3D':'Graphic Designer • Branding • 3D','أدمج بين':'Combining',
+'التصميم والتصوير والمونتاج':'Design, Photography & Editing','أنظمة بصرية قابلة للتوسع':'Scalable Visual Systems',
+'مسيرتي الإبداعية':'My Creative Journey','تطور يتضاعف':'Growth Multiplied','شغف ودقة في كل تفصيلة':'Passion and precision in every detail',
+'تطور مستمر عاماً بعد عام':'Continuous progress year after year','نقطة واحدة':'One Point','3+ سنوات في التصميم':'3+ Years in Design','حمدي يحيى':'Hamdy Yahya'
+};
+const rev={};Object.keys(pairs).forEach(k=>rev[pairs[k]]=k);
+const defaults={
+inHi:["Hi, I'm","مرحباً، أنا"],inName:["Hammad Mahmood","حمدي يحيى"],
+inRole:["Product Designer · Design Director","مصمم جرافيكي • هويات • 3D"],
+inYearsSub:["years of design","سنوات في التصميم"],
+inS4Title:["التصميم والتصوير والمونتاج","Design, Photography & Editing"],
+inTools:["فوتوشوب، إليستريتور، 3D، موشن","Photoshop, Illustrator, 3D, Motion"]
+};
+function apply(l){
+const map=l==='en'?pairs:rev,w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+nodes.forEach(n=>{const v=n.nodeValue.trim();if(map[v])n.nodeValue=n.nodeValue.replace(v,map[v]);});
+Object.keys(defaults).forEach(id=>{const e=$(id),d=defaults[id];if(e&&(e.value===d[0]||e.value===d[1]))e.value=d[l==='en'?1:0];});
+const scene={'v-ysub':defaults.inYearsSub,'v-role':defaults.inRole,'v-s4title':defaults.inS4Title};
+Object.keys(scene).forEach(id=>{const e=$(id),d=scene[id];if(e&&(e.textContent===d[0]||e.textContent===d[1]))e.textContent=d[l==='en'?0:1];});
+if($('langAr'))$('langAr').textContent=l==='en'?'Arabic':'العربية';
+if($('langEn'))$('langEn').textContent='English';
+const play=$('playBtn');if(play)play.textContent=l==='en'?(playing?'⏸ Pause':'▶ Play'):(playing?'⏸ إيقاف':'▶ تشغيل');
+}
+window.setLang=function(l){if(prior)prior(l);apply(l);};
+apply(document.documentElement.lang||'ar');
+if(typeof bgm!=='undefined')bgm.playbackRate=1.22;
+$('playBtn')?.addEventListener('click',()=>setTimeout(()=>{if(typeof bgm!=='undefined')bgm.playbackRate=1.22;},0));
+$('inAudio')?.addEventListener('change',()=>{if(typeof bgm!=='undefined')bgm.playbackRate=1.22;});
+$('inAudioFile')?.addEventListener('change',()=>{if(typeof bgm!=='undefined')bgm.playbackRate=1.22;});
+})();
+</script>
+"""
+s = s.replace('</body>', extra + '\n</body>', 1)
+p.write_text(s, encoding='utf-8')
+
