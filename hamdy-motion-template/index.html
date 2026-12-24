@@ -887,6 +887,13 @@
 <div class="toast" id="toast"></div>
 <audio id="bgm" src="./assets/hammad_ref_audio.mp3" preload="auto"></audio>
 
+
+<div id="hmCropModal" class="hm-crop-modal" aria-hidden="true"><section class="hm-crop-panel" role="dialog" aria-modal="true" aria-labelledby="hmCropTitle">
+<header class="hm-crop-head"><div><strong id="hmCropTitle">قص الصورة وضبطها</strong><small id="hmCropHint">اسحب داخل الصورة لتحديد الجزء المطلوب</small></div><button type="button" id="hmCropClose" class="hm-crop-close" aria-label="Close">×</button></header>
+<div class="hm-crop-stage"><canvas id="hmCropCanvas" width="900" height="620"></canvas></div>
+<div class="hm-crop-tools"><label><span id="hmAspectLabel">نسبة القص</span><select id="hmCropAspect"><option value="free">حر</option><option value="1">1:1</option><option value="0.8">4:5</option><option value="1.7777778">16:9</option><option value="1.5">3:2</option></select></label>
+<label class="hm-zoom"><span id="hmZoomLabel">تكبير</span><input id="hmCropZoom" type="range" min="1" max="2.5" step="0.05" value="1"></label>
+<button type="button" id="hmCropReset" class="hm-secondary">إعادة ضبط</button><button type="button" id="hmCropApply" class="hm-primary">اعتماد القص وإضافة الصورة</button></div></section></div>
 <script>
 const RMS = [0.132, 0.144, 0.109, 0.159, 0.116, 0.124, 0.123, 0.095, 0.308, 0.579, 0.347, 0.29, 0.097, 0.181, 0.174, 0.137, 0.091, 0.071, 0.178, 0.179, 0.112, 0.187, 0.065, 0.234, 0.234, 0.186, 0.169, 0.15, 0.421, 0.291, 0.201, 0.343, 0.217, 0.345, 0.249, 0.217, 0.19, 0.347, 0.799, 0.592, 0.45, 0.454, 0.477, 0.545, 0.454, 0.457, 0.413, 0.368, 0.45, 0.1, 0.067, 0.35, 0.121, 0.313, 0.244, 0.234, 0.347, 0.198, 0.337, 0.235, 0.151, 0.303, 0.13, 0.545, 0.636, 0.527, 0.524, 0.524, 0.519, 0.368, 0.517, 0.769, 0.568, 0.539, 0.554, 0.573, 0.515, 0.46, 0.618, 0.722, 0.648, 0.583, 0.599, 0.569, 0.509, 0.419, 0.364, 0.302, 0.366, 0.203, 0.094, 0.244, 0.164, 0.189, 0.258, 0.217, 0.212, 0.153, 0.199, 0.204, 0.145, 0.268, 0.168, 0.355, 0.671, 0.542, 0.521, 0.538, 0.569, 0.397, 0.492, 0.712, 0.647, 0.605, 0.583, 0.583, 0.582, 0.551, 0.548, 0.717, 0.562, 0.543, 0.575, 0.521, 0.57, 0.478, 0.601, 0.452, 0.442, 0.418, 0.225, 0.33, 0.317, 0.163, 0.443, 0.269, 0.33, 0.34, 0.162, 0.482, 0.274, 0.402, 0.365, 0.164, 0.433, 0.246, 0.354, 0.358, 0.254, 0.479, 0.221, 0.328, 0.355, 0.189, 0.442, 0.414, 0.309, 0.42, 0.52, 0.647, 0.513, 0.522, 0.604, 0.579, 0.573, 0.557, 0.59, 0.626, 0.689, 0.466, 0.422, 0.548, 0.56, 0.573, 0.495, 0.544, 0.682, 0.753, 0.715, 0.637, 0.661, 0.656, 0.602, 0.669, 0.78, 0.579, 0.694, 0.623, 0.711, 0.525, 0.513, 0.736, 0.749, 0.351, 0.408, 0.377, 0.357, 0.462, 0.303, 0.418, 0.04, 0.079, 0.164, 0.009, 0.238, 0.043, 0.13, 0.203, 0.01, 0.397, 0.078, 0.061, 0.238, 0.01, 0.295, 0.029, 0.107, 0.194, 0.011, 0.298, 0.063, 0.087, 0.236, 0.027, 0.256, 0.065, 0.086, 0.247, 0.215, 0.468, 0.525, 0.51, 0.553, 0.345, 0.355, 0.452, 0.542, 0.466, 0.585, 0.737, 0.745, 0.719, 0.585, 0.584, 0.512, 0.403, 0.475, 0.75, 0.748, 0.669, 0.488, 0.603, 0.563, 0.624, 0.755, 0.735, 0.702, 0.611, 0.644, 0.637, 0.477, 0.548, 0.704, 0.737, 0.778, 0.736, 0.694, 0.615, 0.636, 0.612, 0.39, 0.563, 0.568, 0.549, 0.493, 0.506, 0.565, 0.624, 0.529, 0.604, 0.56, 0.476, 0.502, 0.509, 0.506, 0.529, 0.509, 0.562, 0.472, 0.455, 0.427, 0.375, 0.448, 0.449, 0.344, 0.302, 0.281, 0.392, 0.534, 0.63, 0.596, 0.707, 0.599, 0.673, 0.681, 0.681, 0.71, 0.575, 0.504, 0.466, 0.39, 0.233];
 const DEFAULT_HERO = "./assets/hamdy_hero_opt.jpg";
@@ -1580,12 +1587,5 @@ hmModal.addEventListener('click',e=>{if(e.target===hmModal){hmModal.classList.re
 hmTranslate(lang);
 
 </script>
-
-<div id="hmCropModal" class="hm-crop-modal" aria-hidden="true"><section class="hm-crop-panel" role="dialog" aria-modal="true" aria-labelledby="hmCropTitle">
-<header class="hm-crop-head"><div><strong id="hmCropTitle">قص الصورة وضبطها</strong><small id="hmCropHint">اسحب داخل الصورة لتحديد الجزء المطلوب</small></div><button type="button" id="hmCropClose" class="hm-crop-close" aria-label="Close">×</button></header>
-<div class="hm-crop-stage"><canvas id="hmCropCanvas" width="900" height="620"></canvas></div>
-<div class="hm-crop-tools"><label><span id="hmAspectLabel">نسبة القص</span><select id="hmCropAspect"><option value="free">حر</option><option value="1">1:1</option><option value="0.8">4:5</option><option value="1.7777778">16:9</option><option value="1.5">3:2</option></select></label>
-<label class="hm-zoom"><span id="hmZoomLabel">تكبير</span><input id="hmCropZoom" type="range" min="1" max="2.5" step="0.05" value="1"></label>
-<button type="button" id="hmCropReset" class="hm-secondary">إعادة ضبط</button><button type="button" id="hmCropApply" class="hm-primary">اعتماد القص وإضافة الصورة</button></div></section></div>
 </body>
 </html>
