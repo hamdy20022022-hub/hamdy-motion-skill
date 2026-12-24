@@ -1549,12 +1549,29 @@ const hmI18n={
 'بطاقات العرض الـ 3 (المشهد الثالث)':'Showcase cards (scene 3)','البطاقة 1':'Card 1','البطاقة 2':'Card 2','البطاقة 3':'Card 3','السنة':'Year','العنوان':'Title','الوصف':'Description','بطاقات الانقسام والتضاعف (المشهد الرابع ×1 → ×16)':'Split & multiply cards (scene 4)','عنوان المشهد':'Scene title','نصوص مراحل البكسلات / المصفوفة (المشهد السابع)':'Pixel / matrix stage labels (scene 7)','المرحلة 1':'Stage 1','المرحلة 2':'Stage 2','المرحلة 3':'Stage 3','المرحلة 4':'Stage 4',
 'صورتك بالبكسلات الاحترافية (بدون أي قص)':'Your professional halftone portrait','اضغط لرفع صورتك أو اسحبها هنا':'Click to upload or drag your image here','بمجرد إضافة صورتك تختفي صورة حمدي الافتراضية وتُعرض صورتك كاملة بنسبة أبعادها الحقيقية.':'Your image replaces the default portrait and keeps its original proportions.','معالجة هافتون احترافية · بدون قص':'Professional halftone processing · No crop','استعادة صورة حمدي':'Restore default portrait','نمط عرض الصورة':'Image display mode','بكسلات هافتون احترافية (Halftone)':'Professional halftone pixels','صورة أصلية كاملة (بدون قص)':'Full original image (no crop)','تباين البورتريه (':'Portrait contrast (',
 'قص الصورة وضبطها':'Crop & adjust image','اسحب داخل الصورة لتحديد الجزء المطلوب':'Drag over the image to select the area you want to keep','نسبة القص':'Aspect ratio','حر':'Free','تكبير':'Zoom','إعادة ضبط':'Reset','اعتماد القص وإضافة الصورة':'Apply crop & add image'
+,'العربية':'Arabic','3 · المنتجات':'3 · Products','4 · الأنظمة':'4 · Systems','7 · الفريق':'7 · Team',
+'النمو، الأدوات، والختام':'Growth, tools & finale','عنوان مشهد التصميم والكود':'Design & code scene title','اسم الأداة الأولى':'First tool name',
+'بطاقات الأعمال الأربع (المشهد الثالث)':'Four showcase cards (scene 3)','مصفوفة الأنظمة (المشهد الرابع)':'System matrix (scene 4)',
+'محتوى البطاقات المنقسمة (افصل بينها بفاصلة ، أو ,)':'Split-card content (separate with commas)',
+'شعارات، هوية بصرية، 3D، مونتاج، إعلانات، موشن جرافيك، تصوير منتجات، سوشيال ميديا، بوسترات، واجهات UI، تحريك، إخراج فني، تغليف، تايبوجرافي، عروض، أنيميشن':'Logos, visual identity, 3D, editing, ads, motion graphics, product photography, social media, posters, UI, animation, art direction, packaging, typography, presentations',
+'صورتك بالبكسلات الاحترافية (بدون أي قص)':'Your professional halftone portrait (no crop)','اضغط لرفع صورتك أو اسحبها هنا':'Click to upload your image or drag it here',
+'بمجرد إضافة صورتك تختفي صورة حمدي الافتراضية وتُعرض صورتك كاملة بنسبة أبعادها الحقيقية.':'Your image replaces the default portrait and keeps its original aspect ratio.',
+'استعادة صورة حمدي':'Restore default portrait','نمط عرض الصورة':'Image display mode','صورة أصلية كاملة (بدون قص)':'Full original image (no crop)',
+'دقة البكسلات (':'Dot size (','تباين البورتريه (':'Portrait contrast (',
+'في نمط البكسلات، يُرسم كل بكسل بحجم يتناسب مع إضاءة الصورة وتباينها (تماماً مثل الفيديو المرجعي وفيديو V16) مع إزالة الخلفية الفاتحة تلقائياً عند رفع صورة بخلفية بيضاء، ودون قصّ أي جزء من الصورة.':'In pixel mode, dot size follows image luminance and contrast. Light backgrounds are reduced automatically; the original image is never stretched.',
+'لوحات ألوان هويات بصرية باردة وعصرية':'Modern, cool brand palettes','تخصيص الألوان يدوياً':'Custom colors','لون التمييز (Accent)':'Accent color','اللون الأساسي (Primary)':'Primary color',
+'شكل النقطة المتحركة داخل الفيديو (بدون شعارك)':'Animated shape inside the video (not your logo)','دائرة مضيئة':'Glowing circle','مربع مستدير':'Rounded square','معيّن هندسي':'Geometric diamond','حلقة مفرّغة':'Hollow ring',
+'الصوت والمزامنة':'Audio & sync','مصدر الصوت':'Audio source','الإيقاع المرجعي (31.16s مزامن)':'Reference beat (31.16s synced)','رفع صوتك الخاص (MP3 / WAV)':'Upload your audio (MP3 / WAV)','كتم الصوت':'Mute audio','اختر ملف الصوت':'Choose audio file',
+'إظهار مؤشر نبض الصوت (Equalizer)':'Show audio pulse indicator (equalizer)','إظهار الشبكة المعمارية في المشاهد الفاتحة':'Show architectural grid in bright scenes',
+'هويتك القادمة تبدأ هنا':'Your next identity starts here','فوتوشوب، إليستريتور، 3D، موشن':'Photoshop, Illustrator, 3D, Motion','التصميم والتصوير والمونتاج':'Design, photography & editing',
+'نقطة واحدة':'One dot','تتضاعف':'Multiply','ويتطور الأثر':'Impact evolves','بكسلات تصنع صورتك':'Pixels shape your portrait','إعادة':'Restart'
 };
 function hmTranslate(language){
  const english=language==='en';
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const list=[];
  while(walker.nextNode())list.push(walker.currentNode);
- list.forEach(node=>{const raw=node.nodeValue.trim();if(!raw)return;if(!node.__hmOriginal)node.__hmOriginal=node.nodeValue;const original=node.__hmOriginal.trim();const leading=node.__hmOriginal.match(/^\s*/)[0],trailing=node.__hmOriginal.match(/\s*$/)[0];node.nodeValue=leading+(english?(hmI18n[original]||original):original)+trailing;});
+ list.forEach(node=>{const raw=node.nodeValue.trim();if(!raw)return;if(node.__hmOriginal===undefined)node.__hmOriginal=node.nodeValue;const original=node.__hmOriginal.trim();const leading=node.__hmOriginal.match(/^\s*/)[0],trailing=node.__hmOriginal.match(/\s*$/)[0];node.nodeValue=leading+(english?(hmI18n[original]||original):original)+trailing;});
+ document.querySelectorAll('input[placeholder],input[value],textarea[placeholder],button[title]').forEach(el=>{['placeholder','value','title'].forEach(attr=>{if(!el.hasAttribute(attr))return;const key='hmOrig'+attr;if(el.dataset[key]===undefined)el.dataset[key]=el.getAttribute(attr);const original=el.dataset[key];if(hmI18n[original])el.setAttribute(attr,english?hmI18n[original]:original);});});
  document.documentElement.lang=language;document.documentElement.dir=english?'ltr':'rtl';
  document.title=english?'Hamdy Motion Studio V20 — Pro Motion Template':'استوديو موشن حمدي V20 — قالب احترافي';
  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
