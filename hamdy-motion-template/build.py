@@ -333,3 +333,91 @@ s = s.replace(
     1
 )
 p.write_text(s, encoding='utf-8')
+
+
+# ── V20 Pro editor upgrade: crop workspace, UI language pass, faster playback ──
+s = p.read_text(encoding='utf-8')
+speed_markup = '''
+<label class="speed-control" for="motionSpeed"><span id="speedLabel">السرعة</span>
+<select id="motionSpeed" aria-label="Playback speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label>
+'''
+if 'id="motionSpeed"' not in s:
+    s=s.replace('<span class="time-lbl" id="timeLbl">0.0s</span>','<span class="time-lbl" id="timeLbl">0.0s</span>'+speed_markup,1)
+crop_markup = '''
+<div id="hmCropModal" class="hm-crop-modal" aria-hidden="true"><section class="hm-crop-panel" role="dialog" aria-modal="true" aria-labelledby="hmCropTitle">
+<header class="hm-crop-head"><div><strong id="hmCropTitle">قص الصورة وضبطها</strong><small id="hmCropHint">اسحب داخل الصورة لتحديد الجزء المطلوب</small></div><button type="button" id="hmCropClose" class="hm-crop-close" aria-label="Close">×</button></header>
+<div class="hm-crop-stage"><canvas id="hmCropCanvas" width="900" height="620"></canvas></div>
+<div class="hm-crop-tools"><label><span id="hmAspectLabel">نسبة القص</span><select id="hmCropAspect"><option value="free">حر</option><option value="1">1:1</option><option value="0.8">4:5</option><option value="1.7777778">16:9</option><option value="1.5">3:2</option></select></label>
+<label class="hm-zoom"><span id="hmZoomLabel">تكبير</span><input id="hmCropZoom" type="range" min="1" max="2.5" step="0.05" value="1"></label>
+<button type="button" id="hmCropReset" class="hm-secondary">إعادة ضبط</button><button type="button" id="hmCropApply" class="hm-primary">اعتماد القص وإضافة الصورة</button></div></section></div>
+'''
+if 'id="hmCropModal"' not in s: s=s.replace('</body>',crop_markup+'</body>',1)
+crop_css = '''
+.speed-control{display:flex;align-items:center;gap:7px;color:#94a3b8;font-size:11px;font-weight:800;white-space:nowrap}.speed-control select{background:#0b1727;color:#f8fafc;border:1px solid rgba(148,163,184,.25);border-radius:9px;padding:7px 9px;font-weight:800}
+.hm-crop-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,8,18,.84);backdrop-filter:blur(12px)}.hm-crop-modal.open{display:flex}
+.hm-crop-panel{width:min(760px,100%);max-height:94dvh;overflow:auto;background:#101b2b;color:#f8fafc;border:1px solid rgba(255,255,255,.13);border-radius:20px;padding:16px;box-shadow:0 28px 90px rgba(0,0,0,.5)}
+.hm-crop-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.hm-crop-head strong{display:block;font-size:16px}.hm-crop-head small{display:block;color:#9fb0c5;margin-top:4px;font-size:12px}
+.hm-crop-close{width:36px;height:36px;border:0;border-radius:10px;background:#253348;color:white;font-size:24px;cursor:pointer}.hm-crop-stage{width:100%;height:min(58dvh,480px);min-height:220px;background:#07101c;border:1px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden;display:grid;place-items:center;touch-action:none}#hmCropCanvas{display:block;width:100%;height:100%;object-fit:contain;touch-action:none;cursor:crosshair}
+.hm-crop-tools{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin-top:14px}.hm-crop-tools label{display:flex;flex-direction:column;gap:6px;color:#aebdd0;font-size:11px;font-weight:800}.hm-crop-tools select{background:#1b2a3e;color:#fff;border:1px solid #35465e;border-radius:9px;padding:9px;min-width:88px}.hm-zoom{flex:1;min-width:120px}.hm-zoom input{width:100%}
+.hm-primary,.hm-secondary{border:0;border-radius:10px;padding:10px 14px;font-weight:900;cursor:pointer}.hm-primary{background:var(--tpl-accent,#F8951D);color:#07111e}.hm-secondary{background:#26364b;color:#fff}
+@media(max-width:560px){.hm-crop-panel{padding:12px;border-radius:16px}.hm-crop-tools{display:grid;grid-template-columns:1fr 1fr}.hm-crop-tools .hm-primary{grid-column:1/-1}.hm-crop-stage{height:48dvh}.speed-control{font-size:10px}}
+'''
+if '.hm-crop-modal{' not in s: s=s.replace('</style>',crop_css+'</style>',1)
+v20_js = r"""
+// V20 playback speed.
+let hmPlaybackSpeed=1;
+const hmSpeed=document.getElementById('motionSpeed');
+if(hmSpeed) hmSpeed.addEventListener('change',()=>{hmPlaybackSpeed=Math.max(.5,Math.min(2,Number(hmSpeed.value)||1));showToast((lang==='ar'?'سرعة التشغيل: ':'Playback speed: ')+hmPlaybackSpeed+'×');});
+function loop(ts){if(!playing)return;if(!lastTs)lastTs=ts;const delta=Math.min(.08,Math.max(0,(ts-lastTs)/1000));t+=delta*hmPlaybackSpeed;lastTs=ts;if(t>=DURATION){t=0;bgm.currentTime=0;}renderAt(t);requestAnimationFrame(loop);}
+
+// Translate fixed UI copy, tabs, form labels, controls and cropper; preserve user-entered values.
+const hmI18n={
+'استوديو قالب موشن حمدي V18 — متزامن مع الفيديو المرجعي':'Hamdy Motion Template Studio — Reference Sync','استوديو القالب V18':'TEMPLATE STUDIO V20','معرض حمدي':'Hamdy Portfolio',
+'قالب موشن حمدي V18 — مطابق للفيديو المرجعي':'Hamdy Motion Template — Pro Motion Editor','النقطة تقفز فوق كل كلمة عند ظهورها، بطاقات وانقسامات قابلة للتعديل بالكامل، مفتاح ON واحد نظيف، وبورتريه هافتون احترافي بدون قص.':'A fully editable motion template with kinetic typography, dynamic transitions and a professional halftone portrait.',
+'صورة حمدي الافتراضية':'Default portrait','أزرق جليدي':'Ice Blue','سنوات في التصميم':'Years in design','مصمم جرافيكي • هويات • 3D':'Graphic Designer · Branding · 3D','أصمّم وأنفّذ':'I DESIGN & BUILD','شعارات • 3D • تصوير':'Logos · 3D · Photography','الشعارات والهوية البصرية':'Brand identity','نظام بصري متكامل من الصفر':'A complete visual system from scratch','تصميم وهويات بصرية':'Design & branding','أدمج بين':'I BRING TOGETHER','التصميم والتصوير والمونتاج':'Design, photography & editing','أنظمة بصرية قابلة للتوسع':'Scalable visual systems','مسيرتي الإبداعية':'MY CREATIVE JOURNEY','تطور يتضاعف':'Growth in motion','شغف ودقة في كل تفصيلة':'Passion and precision in every detail','تطور مستمر عاماً بعد عام':'Continuous growth, year after year','أدواتي':'MY TOOLKIT','الفكرة ← التنفيذ':'IDEA → EXECUTION','تصميم + ذكاء اصطناعي':'Design + AI','نقطة واحدة':'ONE DOT','حمدي يحيى':'Hammad Yahia',
+'▶ تشغيل':'▶ Play','⏸ إيقاف':'⏸ Pause','السرعة':'Speed','1 · البداية':'1 · Intro','2 · الاسم':'2 · Name','3 · البطاقات':'3 · Cards','4 · التضاعف':'4 · Multiply','5 · النمو':'5 · Growth','6 · ON واحد':'6 · Switch','7 · المصفوفة':'7 · Matrix','8 · البورتريه':'8 · Portrait',
+'النصوص':'Text','البطاقات والانقسام':'Cards & split','الصورة':'Image','الألوان':'Colors','الشكل والصوت':'Shape & audio','الهوية والنص الافتتاحي':'Identity & intro','التحية':'Greeting','الاسم':'Name','التخصص / الوصف':'Role / description','عدد السنوات':'Years','عنوان السنوات':'Years label','النطاق':'Range','عنوان النمو':'Growth title','رقم النمو النهائي':'Final growth value','عنوان التحول (ON)':'Switch title','رسالة الختام':'Closing message','الحساب / التوقيع':'Handle / signature','أدوات تحت ON (بفاصلة)':'Tools (comma separated)',
+'بطاقات العرض الـ 3 (المشهد الثالث)':'Showcase cards (scene 3)','البطاقة 1':'Card 1','البطاقة 2':'Card 2','البطاقة 3':'Card 3','السنة':'Year','العنوان':'Title','الوصف':'Description','بطاقات الانقسام والتضاعف (المشهد الرابع ×1 → ×16)':'Split & multiply cards (scene 4)','عنوان المشهد':'Scene title','نصوص مراحل البكسلات / المصفوفة (المشهد السابع)':'Pixel / matrix stage labels (scene 7)','المرحلة 1':'Stage 1','المرحلة 2':'Stage 2','المرحلة 3':'Stage 3','المرحلة 4':'Stage 4',
+'صورتك بالبكسلات الاحترافية (بدون أي قص)':'Your professional halftone portrait','اضغط لرفع صورتك أو اسحبها هنا':'Click to upload or drag your image here','بمجرد إضافة صورتك تختفي صورة حمدي الافتراضية وتُعرض صورتك كاملة بنسبة أبعادها الحقيقية.':'Your image replaces the default portrait and keeps its original proportions.','معالجة هافتون احترافية · بدون قص':'Professional halftone processing · No crop','استعادة صورة حمدي':'Restore default portrait','نمط عرض الصورة':'Image display mode','بكسلات هافتون احترافية (Halftone)':'Professional halftone pixels','صورة أصلية كاملة (بدون قص)':'Full original image (no crop)','تباين البورتريه (':'Portrait contrast (',
+'قص الصورة وضبطها':'Crop & adjust image','اسحب داخل الصورة لتحديد الجزء المطلوب':'Drag over the image to select the area you want to keep','نسبة القص':'Aspect ratio','حر':'Free','تكبير':'Zoom','إعادة ضبط':'Reset','اعتماد القص وإضافة الصورة':'Apply crop & add image'
+};
+function hmTranslate(language){
+ const english=language==='en';
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const list=[];
+ while(walker.nextNode())list.push(walker.currentNode);
+ list.forEach(node=>{const raw=node.nodeValue.trim();if(!raw)return;if(!node.__hmOriginal)node.__hmOriginal=node.nodeValue;const original=node.__hmOriginal.trim();const leading=node.__hmOriginal.match(/^\\s*/)[0],trailing=node.__hmOriginal.match(/\\s*$/)[0];node.nodeValue=leading+(english?(hmI18n[original]||original):original)+trailing;});
+ document.documentElement.lang=language;document.documentElement.dir=english?'ltr':'rtl';
+ document.title=english?'Hamdy Motion Studio V20 — Pro Motion Template':'استوديو موشن حمدي V20 — قالب احترافي';
+ const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+ set('speedLabel',english?'Speed':'السرعة');set('hmCropTitle',english?'Crop & adjust image':'قص الصورة وضبطها');set('hmCropHint',english?'Drag to select the area to keep':'اسحب داخل الصورة لتحديد الجزء المطلوب');set('hmAspectLabel',english?'Aspect ratio':'نسبة القص');set('hmZoomLabel',english?'Zoom':'تكبير');set('hmCropReset',english?'Reset':'إعادة ضبط');set('hmCropApply',english?'Apply crop & add image':'اعتماد القص وإضافة الصورة');
+ const close=document.getElementById('hmCropClose');if(close)close.setAttribute('aria-label',english?'Close crop editor':'إغلاق محرر القص');
+}
+const hmSetLangOriginal=setLang;
+setLang=function(language){hmSetLangOriginal(language);hmTranslate(language);};
+document.getElementById('langAr').addEventListener('click',()=>hmTranslate('ar'));
+document.getElementById('langEn').addEventListener('click',()=>hmTranslate('en'));
+
+// Interactive cropper: responsive pointer selection, preset aspect ratios, zoom and safe image validation.
+const hmModal=document.getElementById('hmCropModal'),hmCanvas=document.getElementById('hmCropCanvas'),hmCtx=hmCanvas.getContext('2d'),hmImage=new Image();
+let hmDraw=null,hmRect=null,hmStart=null,hmDragging=false,hmZoom=1;
+function hmFit(){const iw=hmImage.naturalWidth,ih=hmImage.naturalHeight,scale=Math.min(hmCanvas.width/iw,hmCanvas.height/ih)*hmZoom,w=iw*scale,h=ih*scale;hmDraw={x:(hmCanvas.width-w)/2,y:(hmCanvas.height-h)/2,w,h,scale};hmRect={x:hmDraw.x+w*.08,y:hmDraw.y+h*.08,w:w*.84,h:h*.84};hmPaint();}
+function hmPaint(){const c=hmCanvas,x=hmCtx,d=hmDraw,r=hmRect;x.clearRect(0,0,c.width,c.height);x.fillStyle='#07101c';x.fillRect(0,0,c.width,c.height);if(!hmImage.complete||!d)return;x.drawImage(hmImage,d.x,d.y,d.w,d.h);if(!r)return;x.fillStyle='rgba(2,8,18,.62)';x.fillRect(d.x,d.y,d.w,d.h);x.clearRect(r.x,r.y,r.w,r.h);x.save();x.beginPath();x.rect(r.x,r.y,r.w,r.h);x.clip();x.drawImage(hmImage,d.x,d.y,d.w,d.h);x.restore();x.strokeStyle='#fff';x.lineWidth=2;x.strokeRect(r.x,r.y,r.w,r.h);x.strokeStyle='rgba(255,255,255,.45)';x.lineWidth=1;for(let i=1;i<3;i++){x.beginPath();x.moveTo(r.x+r.w*i/3,r.y);x.lineTo(r.x+r.w*i/3,r.y+r.h);x.stroke();x.beginPath();x.moveTo(r.x,r.y+r.h*i/3);x.lineTo(r.x+r.w,r.y+r.h*i/3);x.stroke();}}
+function hmPoint(e){const r=hmCanvas.getBoundingClientRect();return{x:(e.clientX-r.left)*hmCanvas.width/r.width,y:(e.clientY-r.top)*hmCanvas.height/r.height};}
+function hmOpenCrop(file){if(!file||!file.type.startsWith('image/')){showToast(lang==='ar'?'اختر ملف صورة صالحاً':'Choose a valid image file');return;}if(file.size>20*1024*1024){showToast(lang==='ar'?'حجم الصورة يتجاوز 20 ميجابايت':'Image exceeds 20 MB');return;}const reader=new FileReader();reader.onerror=()=>showToast(lang==='ar'?'تعذر قراءة الصورة':'Could not read image');reader.onload=()=>{hmImage.onload=()=>{hmZoom=1;document.getElementById('hmCropZoom').value='1';hmFit();hmModal.classList.add('open');hmModal.setAttribute('aria-hidden','false');hmTranslate(lang);};hmImage.onerror=()=>showToast(lang==='ar'?'الصورة غير مدعومة':'Unsupported image');hmImage.src=reader.result;};reader.readAsDataURL(file);}
+function handlePhoto(file){hmOpenCrop(file);}
+function hmApplyCrop(){if(!hmRect||!hmDraw)return;const d=hmDraw,r=hmRect,scale=d.scale,sx=Math.max(0,(r.x-d.x)/scale),sy=Math.max(0,(r.y-d.y)/scale),sw=Math.min(hmImage.naturalWidth-sx,r.w/scale),sh=Math.min(hmImage.naturalHeight-sy,r.h/scale);if(sw<2||sh<2){showToast(lang==='ar'?'حدد مساحة أكبر للقص':'Select a larger crop area');return;}const out=document.createElement('canvas');out.width=Math.round(sw);out.height=Math.round(sh);out.getContext('2d').drawImage(hmImage,sx,sy,sw,sh,0,0,out.width,out.height);customPhotoDataUrl=out.toDataURL('image/png');document.getElementById('photoDot').classList.add('custom');document.getElementById('photoStatusLbl').textContent=lang==='ar'?'صورتك مفعّلة':'Your image is active';document.getElementById('photoFileName').textContent=lang==='ar'?'صورة مخصصة':'Custom image';document.getElementById('resetPhotoBtn').style.display='inline-flex';loadPortrait(customPhotoDataUrl,true);if(!playing){t=26.8;renderAt(t);}hmModal.classList.remove('open');hmModal.setAttribute('aria-hidden','true');showToast(lang==='ar'?'تم قص الصورة وإضافتها ✓':'Image cropped and added ✓');}
+hmCanvas.addEventListener('pointerdown',e=>{if(!hmDraw)return;hmCanvas.setPointerCapture(e.pointerId);hmStart=hmPoint(e);hmRect={x:hmStart.x,y:hmStart.y,w:1,h:1};hmDragging=true;hmPaint();});
+hmCanvas.addEventListener('pointermove',e=>{if(!hmDragging||!hmStart)return;const p=hmPoint(e),d=hmDraw;let x=Math.min(hmStart.x,p.x),y=Math.min(hmStart.y,p.y),w=Math.abs(p.x-hmStart.x),h=Math.abs(p.y-hmStart.y),aspect=document.getElementById('hmCropAspect').value;if(aspect!=='free'&&w>0&&h>0){const a=Number(aspect);if(w/h>a)w=h*a;else h=w/a;if(p.x<hmStart.x)x=hmStart.x-w;if(p.y<hmStart.y)y=hmStart.y-h;}x=Math.max(d.x,Math.min(x,d.x+d.w-2));y=Math.max(d.y,Math.min(y,d.y+d.h-2));w=Math.max(2,Math.min(w,d.x+d.w-x));h=Math.max(2,Math.min(h,d.y+d.h-y));hmRect={x,y,w,h};hmPaint();});
+hmCanvas.addEventListener('pointerup',()=>{hmDragging=false;hmStart=null;});
+document.getElementById('hmCropAspect').addEventListener('change',()=>{if(hmImage.complete)hmFit();});
+document.getElementById('hmCropZoom').addEventListener('input',e=>{hmZoom=Number(e.target.value)||1;hmFit();});
+document.getElementById('hmCropReset').addEventListener('click',()=>{hmZoom=1;document.getElementById('hmCropZoom').value='1';hmFit();});
+document.getElementById('hmCropApply').addEventListener('click',hmApplyCrop);
+document.getElementById('hmCropClose').addEventListener('click',()=>{hmModal.classList.remove('open');hmModal.setAttribute('aria-hidden','true');});
+hmModal.addEventListener('click',e=>{if(e.target===hmModal){hmModal.classList.remove('open');hmModal.setAttribute('aria-hidden','true');}});
+hmTranslate(lang);
+"""
+if 'V20 playback speed.' not in s:
+    s=s.replace('</script>',v20_js+'\n</script>',1)
+p.write_text(s,encoding='utf-8')
+print('V20 pro editor patch appended')
