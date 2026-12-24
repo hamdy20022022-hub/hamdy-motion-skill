@@ -86,10 +86,10 @@ p.write_text(s,encoding='utf-8')
 print('Built reference-matched template')
 
 # Add the editable title field and reference-matched scene-six motion engine.
-s=s.replace('<div class="field"><label>اسم الأداة الأولى</label><input id="inOOTitle"', '<div class="field"><label>عنوان مشهد التصميم والكود</label><input id="inS6Title" type="text" value="design → code" /></div>\\n          <div class="field"><label>اسم الأداة الأولى</label><input id="inOOTitle"')
+s=s.replace('<div class="field"><label>عنوان التحول (ON)</label><input id="inOOTitle"', '<div class="field"><label>عنوان مشهد التصميم والكود</label><input id="inS6Title" type="text" value="design → code" /></div>\\n          <div class="field"><label>اسم الأداة الأولى</label><input id="inOOTitle"')
 s=s.replace("'inRange','inS5Title','inS5Val','inOOTitle'", "'inRange','inS5Title','inS5Val','inS6Title','inOOTitle'")
 s=s.replace("'c3Year','c3Title','c3Sub',", "'c3Year','c3Title','c3Sub','c4Year','c4Title','c4Sub',")
-s=re.sub(r'  /\\* ── Scene 6: SINGLE Clean OFF.*?  /\\* ── Scene 7:', '''  /* ── Scene 6: Design → Code → Claude Code → Plugins → Jarvis ── */
+s=re.sub(r'  /\* ── Scene 6: SINGLE Clean OFF.*?  /\\* ── Scene 7:', '''  /* ── Scene 6: Design → Code → Claude Code → Plugins → Jarvis ── */
   .s6-wrap { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:42px 24px; }
   .s6-eyebrow { font-size:12px; font-weight:800; letter-spacing:2px; color:#CBD5E1; text-transform:uppercase; }
   .s6-title { font-size:29px; line-height:1.15; font-weight:950; color:#FFF; text-align:center; }
@@ -105,7 +105,7 @@ s=re.sub(r'  /\\* ── Scene 6: SINGLE Clean OFF.*?  /\\* ── Scene 7:', ''
   .s6-chips { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:4px; }
   .s6-chips span { font-size:11px; font-weight:700; color:#CBD5E1; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); }
   /* ── Scene 7:''',s,count=1,flags=re.S)
-s=re.sub(r'    // Scene 6: SINGLE Clean OFF.*?  \\} else if \\(idx === 6\\) \\{', '''    // Scene 6: Design → Code, Claude Code, plugins and Jarvis.
+s=re.sub(r'    // Scene 6: SINGLE Clean OFF.*?  \} else if \(idx === 6\) \{', '''    // Scene 6: Design → Code, Claude Code, plugins and Jarvis.
     const tools = getTools();
     const phase = tau < 17.55 ? 0 : tau < 18.55 ? 1 : tau < 19.55 ? 2 : tau < 20.55 ? 3 : 4;
     const feature = document.getElementById('s6Feature');
