@@ -421,3 +421,5 @@ if 'V20 playback speed.' not in s:
     s=s.replace('</script>',v20_js+'\n</script>',1)
 p.write_text(s,encoding='utf-8')
 print('V20 pro editor patch appended')
+
+# V20 build pipeline marker: regenerate the standalone site on the upgrade branch.
