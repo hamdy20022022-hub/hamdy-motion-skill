@@ -84,3 +84,50 @@ if 'id="c4Title"' not in s:
     s=s.replace(marker,card+marker)
 p.write_text(s,encoding='utf-8')
 print('Built reference-matched template')
+
+# Add the editable title field and reference-matched scene-six motion engine.
+s=s.replace('<div class="field"><label>اسم الأداة الأولى</label><input id="inOOTitle"', '<div class="field"><label>عنوان مشهد التصميم والكود</label><input id="inS6Title" type="text" value="design → code" /></div>\\n          <div class="field"><label>اسم الأداة الأولى</label><input id="inOOTitle"')
+s=s.replace("'inRange','inS5Title','inS5Val','inOOTitle'", "'inRange','inS5Title','inS5Val','inS6Title','inOOTitle'")
+s=s.replace("'c3Year','c3Title','c3Sub',", "'c3Year','c3Title','c3Sub','c4Year','c4Title','c4Sub',")
+s=re.sub(r'  /\\* ── Scene 6: SINGLE Clean OFF.*?  /\\* ── Scene 7:', '''  /* ── Scene 6: Design → Code → Claude Code → Plugins → Jarvis ── */
+  .s6-wrap { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:42px 24px; }
+  .s6-eyebrow { font-size:12px; font-weight:800; letter-spacing:2px; color:#CBD5E1; text-transform:uppercase; }
+  .s6-title { font-size:29px; line-height:1.15; font-weight:950; color:#FFF; text-align:center; }
+  .s6-feature { width:248px; height:176px; border-radius:18px; border:1px solid rgba(255,255,255,.14); background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025)); box-shadow:0 18px 42px rgba(0,0,0,.28); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .s6-code-window { width:190px; padding:12px; border-radius:12px; background:#090F18; border:1px solid rgba(255,255,255,.12); text-align:left; }
+  .s6-code-window i { display:block; height:5px; border-radius:8px; margin:8px 0; background:linear-gradient(90deg,var(--tpl-accent),rgba(255,255,255,.18)); }
+  .s6-plugin-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; width:190px; }
+  .s6-plugin-grid span { padding:13px 5px; border-radius:10px; background:#F8FAFC; color:#0B2540; font-size:10px; font-weight:900; text-align:center; }
+  .s6-chat { width:202px; padding:12px; border-radius:12px; background:#0B1220; border:1px solid rgba(255,255,255,.12); color:#E2E8F0; text-align:left; font-size:11px; }
+  .s6-chat b { display:block; color:var(--tpl-accent); margin-bottom:10px; font-size:12px; }
+  .s6-chat span { display:block; padding:7px 9px; margin-top:6px; border-radius:8px; background:rgba(255,255,255,.07); }
+  .s6-caption { font-size:22px; font-weight:900; color:var(--tpl-accent); margin-top:8px; min-height:30px; text-align:center; }
+  .s6-chips { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:4px; }
+  .s6-chips span { font-size:11px; font-weight:700; color:#CBD5E1; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); }
+  /* ── Scene 7:''',s,count=1,flags=re.S)
+s=re.sub(r'    // Scene 6: SINGLE Clean OFF.*?  \\} else if \\(idx === 6\\) \\{', '''    // Scene 6: Design → Code, Claude Code, plugins and Jarvis.
+    const tools = getTools();
+    const phase = tau < 17.55 ? 0 : tau < 18.55 ? 1 : tau < 19.55 ? 2 : tau < 20.55 ? 3 : 4;
+    const feature = document.getElementById('s6Feature');
+    const caption = document.getElementById('v-ooCap');
+    document.getElementById('v-s6title').textContent = document.getElementById('inS6Title').value;
+    const captions = ['', document.getElementById('inOOTitle').value, tools[0] || 'Plugins & extensions', tools[1] || 'Jarvis', tools[2] || '1 designer'];
+    caption.textContent = captions[phase];
+    const chips = phase === 1 ? ['AI coding','Terminal','Workflow'] : phase === 2 ? ['Plugins','Extensions','Tools'] : phase === 3 ? ['Assistant','Automations'] : [];
+    document.getElementById('s6Chips').innerHTML = chips.map(x => `<span>${esc(x)}</span>`).join('');
+    const views = [
+      `<div class="s6-code-window"><b style="color:var(--tpl-accent)">DESIGN</b><i style="width:88%"></i><i style="width:62%"></i><i style="width:74%"></i></div>`,
+      `<div class="s6-code-window"><b style="color:var(--tpl-accent)">CLAUDE CODE</b><i style="width:84%"></i><i style="width:65%"></i><i style="width:91%"></i><i style="width:48%"></i></div>`,
+      `<div class="s6-plugin-grid"><span>Plugins</span><span>Extensions</span><span>Tools</span><span>Workflows</span></div>`,
+      `<div class="s6-chat"><b>JARVIS</b><span>Ready when you are.</span><span>Task completed ✓</span></div>`,
+      `<div style="width:24px;height:24px;border-radius:50%;background:var(--tpl-accent);box-shadow:0 0 34px var(--tpl-accent-glow)"></div>`
+    ];
+    feature.innerHTML = views[phase];
+    if (phase === 0) { const q=easeInOutCubic(seg(tau,16.65,17.50)); dotX=lerp(78,282,q); dotY=248-Math.sin(q*Math.PI)*20; }
+    else if (phase === 1) { dotX=268; dotY=232-Math.sin(seg(tau,17.55,18.55)*Math.PI)*12; }
+    else if (phase === 2) { const q=easeInOutCubic(seg(tau,18.55,19.55)); dotX=lerp(92,268,q); dotY=254-Math.sin(q*Math.PI)*14; }
+    else if (phase === 3) { const q=easeInOutCubic(seg(tau,19.55,20.55)); dotX=lerp(268,180,q); dotY=232-Math.sin(q*Math.PI)*18; }
+    else { dotX=180; dotY=250; }
+    dotS=1.0+en*0.25;
+  \\} else if (idx === 6) \\{''',s,count=1,flags=re.S)
+p.write_text(s,encoding='utf-8')
