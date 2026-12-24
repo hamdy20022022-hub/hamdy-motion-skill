@@ -318,3 +318,18 @@ s = s.replace(
 )
 s = s.replace("split(/\\\\\\\\s+/)", "split(/\\\\s+/)", 1)
 p.write_text(s, encoding='utf-8')
+
+
+# Preserve natural spacing between inline kinetic words in headline rows.
+s = p.read_text(encoding='utf-8')
+anchor = "  /* ── Choreographed Hopping Dot / Geometric Hero ── */"
+if anchor not in s:
+    raise SystemExit('Word spacing upgrade could not find the motion CSS anchor')
+s = s.replace(
+    anchor,
+    """  .ball-word { margin-inline: 0.12em; }
+  
+  /* ── Choreographed Hopping Dot / Geometric Hero ── */""",
+    1
+)
+p.write_text(s, encoding='utf-8')
