@@ -1,5 +1,9 @@
 name: Extract V16 template
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/extract-v16-template.yml"
   workflow_dispatch:
 permissions:
   contents: write
