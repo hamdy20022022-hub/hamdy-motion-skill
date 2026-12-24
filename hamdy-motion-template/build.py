@@ -435,7 +435,7 @@ const speed=1.22;if(window.bgm)bgm.playbackRate=speed;$('playBtn').addEventListe
 """
 cut = addon.index('<script id="v20-script">')
 markup, script = addon[:cut], addon[cut:]
-s = s.replace('<div class="studio-grid">', markup + '\n<div class="studio-grid">', 1)
+s = s.replace('<section class="studio-grid">', markup + '\n<section class="studio-grid">', 1)
 s = s.replace('</body>', script + '\n</body>', 1)
 s = s.replace("t += Math.min(0.08, (ts - lastTs) / 1000);", "t += Math.min(0.08, (ts - lastTs) / 1000) * 1.22;", 1)
 s = s.replace("const bouncePhase = (sceneElapsed / 0.72) % 1;", "const bouncePhase = (sceneElapsed / 0.58) % 1;", 1)
