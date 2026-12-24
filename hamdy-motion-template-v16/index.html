@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hamdy Motion Template V13 — Bilingual Studio</title>
+<style>
+  @font-face { font-family:'Thmanyah'; src:url('./assets/fonts/thmanyah_serif_display_Regular.otf') format('opentype'); font-weight:400; }
+  @font-face { font-family:'Thmanyah'; src:url('./assets/fonts/thmanyah_serif_display_Bold.otf') format('opentype'); font-weight:700; }
+  @font-face { font-family:'Thmanyah'; src:url('./assets/fonts/thmanyah_serif_display_Black.otf') format('opentype'); font-weight:900; }
+  :root { --accent:#F8951D; --navy:#0D4264; --light-bg:#F7F7F4; --dark-bg:#080A0D; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    background:#0B0E14; color:#F1F5F9; font-family:'Thmanyah',system-ui,sans-serif;
+    min-height:100vh; display:flex; flex-wrap:wrap; gap:24px;
+    align-items:flex-start; justify-content:center; padding:24px;
+  }
+  .stage-wrap {
+    display:flex; flex-direction:column; align-items:center; gap:12px;
+  }
+  #stage {
+    width:360px; height:640px; position:relative; overflow:hidden;
+    border-radius:26px; background:var(--light-bg);
+    box-shadow:0 30px 90px rgba(0,0,0,0.65); border:1px solid rgba(255,255,255,0.1);
+    transform-origin:center center;
+  }
+  /* PERMANENT LOCKED WATERMARK — cannot be edited via controls */
+  .locked-hud {
+    position:absolute; top:16px; left:18px; right:18px;
+    display:flex; justify-content:space-between; align-items:center;
+    direction:ltr; z-index:999; pointer-events:none; user-select:none;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+    font-size:9px; font-weight:700; letter-spacing:1.1px; opacity:0.72;
+  }
+  .scene {
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; opacity:0; pointer-events:none;
+    padding:28px; text-align:center;
+  }
+  .figma-box {
+    border:2px solid var(--accent); background:rgba(248,149,29,0.06);
+    padding:18px 28px; position:relative;
+  }
+  .handle { position:absolute; width:8px; height:8px; background:#fff; border:2px solid var(--accent); }
+  .h1{top:-5px;left:-5px} .h2{top:-5px;right:-5px} .h3{bottom:-5px;left:-5px} .h4{bottom:-5px;right:-5px}
+  .hero-sq {
+    position:absolute; width:16px; height:16px; border-radius:4px;
+    background:var(--accent); z-index:80; pointer-events:none;
+    box-shadow:0 0 18px rgba(248,149,29,0.8);
+  }
+  .sq-ripple {
+    position:absolute; width:20px; height:20px; border-radius:5px;
+    border:2px solid var(--accent); z-index:75; opacity:0; pointer-events:none;
+  }
+  .controls {
+    display:flex; gap:10px; align-items:center; width:360px;
+  }
+  button, .btn {
+    background:var(--accent); color:#080A0D; border:0; border-radius:10px;
+    padding:9px 14px; font-weight:900; cursor:pointer; font-family:inherit;
+  }
+  button.sec { background:#1E293B; color:#E2E8F0; border:1px solid #334155; }
+  .panel {
+    width:360px; background:#111827; border:1px solid #1F2937;
+    border-radius:20px; padding:18px; display:flex; flex-direction:column; gap:12px;
+  }
+  .panel h2 { font-size:18px; color:var(--accent); }
+  .panel label { font-size:12px; color:#94A3B8; display:block; margin-bottom:4px; }
+  .panel input, .panel select {
+    width:100%; background:#0B1220; border:1px solid #334155; color:#F8FAFC;
+    border-radius:8px; padding:8px 10px; font-family:inherit; font-size:13px;
+  }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .onoff-track {
+    width:86px; height:42px; border-radius:999px; background:#1E293B;
+    position:relative; margin:0 auto 12px; transition:background .25s;
+  }
+  .onoff-knob {
+    width:32px; height:32px; border-radius:50%; background:#FFF;
+    position:absolute; top:5px; left:5px; transition:transform .25s cubic-bezier(.3,1.4,.5,1);
+  }
+  #ht-canvas { width:280px; height:auto; display:block; margin:0 auto; }
+  .g-grid { display:grid; gap:6px; width:100%; max-width:290px; margin-top:12px; }
+  .g-card { height:34px; border-radius:8px; background:var(--accent); color:#080A0D; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:900; }
+  .g-card.dark { background:#141920; color:#94A3B8; border:1px solid rgba(255,255,255,0.12); }
+</style>
+</head>
+<body>
+<div class="stage-wrap">
+  <div id="stage">
+    <!-- PERMANENT LOCKED WATERMARK (non-editable) -->
+    <div class="locked-hud" id="lockedHud">
+      <span>HAMDY YAHIA</span>
+      <span><span style="color:#F8951D;">@</span>7mdyd</span>
+    </div>
+
+    <!-- Starts DIRECTLY with the dot/square on +Years (NO logo intro!) -->
+    <div id="sc-years" class="scene">
+      <div class="figma-box">
+        <div class="handle h1"></div><div class="handle h2"></div><div class="handle h3"></div><div class="handle h4"></div>
+        <div style="font-size:84px;font-weight:900;color:#0D1620;line-height:0.95;direction:ltr;">
+          <span id="v-num">3</span><span id="plus-spin" style="display:inline-block;">+</span>
+        </div>
+        <div id="v-ysub" style="font-size:18px;font-weight:700;color:var(--navy);margin-top:6px;">سنوات في التصميم</div>
+      </div>
+      <div id="v-ypill" style="margin-top:12px;background:var(--accent);color:#FFF;padding:4px 14px;border-radius:999px;font-size:12px;font-weight:900;direction:ltr;">2023 → 2026</div>
+    </div>
+
+    <div id="sc-name" class="scene">
+      <div id="v-hi" style="font-size:22px;color:var(--navy);font-weight:700;">أهلاً، أنا</div>
+      <div id="v-name" style="font-size:46px;font-weight:900;color:#0D1620;line-height:1.1;">حمدي يحيى</div>
+      <div id="v-role" style="font-size:13px;color:#64748B;margin-top:8px;">مصمم جرافيكي • هويات • 3D</div>
+    </div>
+
+    <div id="sc-mult" class="scene">
+      <div id="v-mh" style="font-size:24px;font-weight:900;color:#FFF;">أنظمة تتضاعف</div>
+      <div id="m-badge" style="margin-top:8px;color:var(--accent);font-weight:900;font-size:16px;direction:ltr;">×1</div>
+      <div id="m-grid" class="g-grid"></div>
+    </div>
+
+    <div id="sc-onoff" class="scene">
+      <div class="onoff-track" id="oo-track"><div class="onoff-knob" id="oo-knob"></div></div>
+      <div id="v-oo" style="font-size:22px;font-weight:900;color:#FFF;">تصميم + ذكاء اصطناعي</div>
+    </div>
+
+    <div id="sc-dots" class="scene">
+      <div id="d-badge" style="position:absolute;top:54px;color:var(--accent);font-weight:900;font-size:18px;direction:ltr;">×1</div>
+      <div id="d-box" style="position:absolute;inset:0;pointer-events:none;"></div>
+    </div>
+
+    <div id="sc-end" class="scene" style="justify-content:flex-start;padding-top:44px;">
+      <canvas id="ht-canvas" width="280" height="336"></canvas>
+      <div id="v-hook" style="font-size:24px;font-weight:900;color:#FFF;margin-top:16px;">هويتك القادمة تبدأ هنا</div>
+      <div id="v-endname" style="font-size:22px;font-weight:900;color:var(--accent);margin-top:6px;">حمدي يحيى</div>
+    </div>
+
+    <div id="sq-ripple" class="sq-ripple"></div>
+    <div id="hero-sq" class="hero-sq"></div>
+  </div>
+
+  <div class="controls">
+    <button id="playBtn">▶ تشغيل</button>
+    <input id="scrub" type="range" min="0" max="31.32" step="0.02" value="0" style="flex:1;" />
+    <span id="timeLbl" style="font-size:12px;width:44px;text-align:center;direction:ltr;">0.0s</span>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>تخصيص القالب (V13)</h2>
+  <div class="row">
+    <button id="langAr" onclick="setLang('ar')">العربية (RTL)</button>
+    <button id="langEn" class="sec" onclick="setLang('en')">English (LTR)</button>
+  </div>
+  <div><label>الاسم (Name)</label><input id="inName" value="حمدي يحيى" /></div>
+  <div class="row">
+    <div><label>عدد السنوات</label><input id="inNum" value="3" /></div>
+    <div><label>نطاق السنوات</label><input id="inRange" value="2023 → 2026" /></div>
+  </div>
+  <div><label>الوصف / التخصص</label><input id="inRole" value="مصمم جرافيكي • هويات • 3D" /></div>
+  <div><label>رسالة الختام</label><input id="inHook" value="هويتك القادمة تبدأ هنا" /></div>
+  <div class="row">
+    <div><label>لون التمييز (Accent)</label><input id="inAccent" type="color" value="#F8951D" /></div>
+    <div><label>اللون الأساسي (Primary)</label><input id="inNavy" type="color" value="#0D4264" /></div>
+  </div>
+  <div><label>صورتك للبورتريه البكسلات (Live Halftone)</label><input id="inPhoto" type="file" accept="image/*" /></div>
+  <div><label>الصوت (Audio)</label><select id="inAudio"><option value="ref">الإيقاع المرجعي (مزامن)</option><option value="mute">كتم الصوت</option></select></div>
+  <p style="font-size:11px;color:#64748B;line-height:1.5;">
+    القالب يبدأ مباشرة من حركة المربع (بدون مقطع الشعار). توقيع <strong>HAMDY YAHIA / @7mdyd</strong> مثبّت أعلى الفيديو وغير قابل للتعديل.
+  </p>
+</div>
+
+<audio id="bgm" src="./assets/hammad_ref_audio.mp3" preload="auto"></audio>
+<script>
+const RMS = [0.132, 0.144, 0.109, 0.159, 0.116, 0.124, 0.123, 0.095, 0.308, 0.579, 0.347, 0.29, 0.097, 0.181, 0.174, 0.137, 0.091, 0.071, 0.178, 0.179, 0.112, 0.187, 0.065, 0.234, 0.234, 0.186, 0.169, 0.15, 0.421, 0.291, 0.201, 0.343, 0.217, 0.345, 0.249, 0.217, 0.19, 0.347, 0.799, 0.592, 0.45, 0.454, 0.477, 0.545, 0.454, 0.457, 0.413, 0.368, 0.45, 0.1, 0.067, 0.35, 0.121, 0.313, 0.244, 0.234, 0.347, 0.198, 0.337, 0.235, 0.151, 0.303, 0.13, 0.545, 0.636, 0.527, 0.524, 0.524, 0.519, 0.368, 0.517, 0.769, 0.568, 0.539, 0.554, 0.573, 0.515, 0.46, 0.618, 0.722, 0.648, 0.583, 0.599, 0.569, 0.509, 0.419, 0.364, 0.302, 0.366, 0.203, 0.094, 0.244, 0.164, 0.189, 0.258, 0.217, 0.212, 0.153, 0.199, 0.204, 0.145, 0.268, 0.168, 0.355, 0.671, 0.542, 0.521, 0.538, 0.569, 0.397, 0.492, 0.712, 0.647, 0.605, 0.583, 0.583, 0.582, 0.551, 0.548, 0.717, 0.562, 0.543, 0.575, 0.521, 0.57, 0.478, 0.601, 0.452, 0.442, 0.418, 0.225, 0.33, 0.317, 0.163, 0.443, 0.269, 0.33, 0.34, 0.162, 0.482, 0.274, 0.402, 0.365, 0.164, 0.433, 0.246, 0.354, 0.358, 0.254, 0.479, 0.221, 0.328, 0.355, 0.189, 0.442, 0.414, 0.309, 0.42, 0.52, 0.647, 0.513, 0.522, 0.604, 0.579, 0.573, 0.557, 0.59, 0.626, 0.689, 0.466, 0.422, 0.548, 0.56, 0.573, 0.495, 0.544, 0.682, 0.753, 0.715, 0.637, 0.661, 0.656, 0.602, 0.669, 0.78, 0.579, 0.694, 0.623, 0.711, 0.525, 0.513, 0.736, 0.749, 0.351, 0.408, 0.377, 0.357, 0.462, 0.303, 0.418, 0.04, 0.079, 0.164, 0.009, 0.238, 0.043, 0.13, 0.203, 0.01, 0.397, 0.078, 0.061, 0.238, 0.01, 0.295, 0.029, 0.107, 0.194, 0.011, 0.298, 0.063, 0.087, 0.236, 0.027, 0.256, 0.065, 0.086, 0.247, 0.215, 0.468, 0.525, 0.51, 0.553, 0.345, 0.355, 0.452, 0.542, 0.466, 0.585, 0.737, 0.745, 0.719, 0.585, 0.584, 0.512, 0.403, 0.475, 0.75, 0.748, 0.669, 0.488, 0.603, 0.563, 0.624, 0.755, 0.735, 0.702, 0.611, 0.644, 0.637, 0.477, 0.548, 0.704, 0.737, 0.778, 0.736, 0.694, 0.615, 0.636, 0.612, 0.39, 0.563, 0.568, 0.549, 0.493, 0.506, 0.565, 0.624, 0.529, 0.604, 0.56, 0.476, 0.502, 0.509, 0.506, 0.529, 0.509, 0.562, 0.472, 0.455, 0.427, 0.375, 0.448, 0.449, 0.344, 0.302, 0.281, 0.392, 0.534, 0.63, 0.596, 0.707, 0.599, 0.673, 0.681, 0.681, 0.71, 0.575, 0.504, 0.466, 0.39, 0.233];
+const stage = document.getElementById('stage');
+const sq = document.getElementById('hero-sq');
+const rip = document.getElementById('sq-ripple');
+const bgm = document.getElementById('bgm');
+const scrub = document.getElementById('scrub');
+let playing = false, t = 0, lastTs = 0;
+
+function clamp(v,a=0,b=1){return Math.max(a,Math.min(b,v));}
+function energy(tau){return RMS[Math.max(0,Math.min(RMS.length-1,Math.floor(tau*10)))]||0.3;}
+
+function renderHalftone(imgSrc){
+  const cv = document.getElementById('ht-canvas'), ctx = cv.getContext('2d');
+  const im = new Image(); im.crossOrigin='anonymous';
+  im.onload = () => {
+    const off = document.createElement('canvas'); off.width=cv.width; off.height=cv.height;
+    const octx = off.getContext('2d'); octx.drawImage(im,0,0,cv.width,cv.height);
+    const data = octx.getImageData(0,0,cv.width,cv.height).data;
+    ctx.clearRect(0,0,cv.width,cv.height);
+    const step = 6;
+    for(let y=step/2;y<cv.height;y+=step){
+      for(let x=step/2;x<cv.width;x+=step){
+        const i = (Math.floor(y)*cv.width + Math.floor(x))*4;
+        const a = data[i+3]; if(a < 40) continue;
+        const lum = (0.299*data[i]+0.587*data[i+1]+0.114*data[i+2])/255;
+        const r = step*0.44*(0.15+0.85*lum);
+        ctx.fillStyle = `rgb(${Math.round(190+65*lum)},${Math.round(190+65*lum)},${Math.round(190+65*lum)})`;
+        ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+      }
+    }
+  };
+  im.src = imgSrc;
+}
+renderHalftone('./assets/hamdy_halftone_portrait.png');
+
+function setLang(l){
+  const isAr = l === 'ar';
+  document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+  document.documentElement.lang = l;
+  document.getElementById('langAr').className = isAr ? '' : 'sec';
+  document.getElementById('langEn').className = isAr ? 'sec' : '';
+  document.getElementById('v-ysub').textContent = isAr ? 'سنوات في التصميم' : 'years of design';
+  document.getElementById('v-hi').textContent = isAr ? 'أهلاً، أنا' : "Hi, I'm";
+  document.getElementById('v-mh').textContent = isAr ? 'أنظمة تتضاعف' : 'Design systems';
+  document.getElementById('v-oo').textContent = isAr ? 'تصميم + ذكاء اصطناعي' : 'Design + AI';
+  if(isAr){
+    document.getElementById('inName').value='حمدي يحيى';
+    document.getElementById('inRole').value='مصمم جرافيكي • هويات • 3D';
+    document.getElementById('inHook').value='هويتك القادمة تبدأ هنا';
+  } else {
+    document.getElementById('inName').value='Your Name';
+    document.getElementById('inRole').value='Graphic Designer • Brand • 3D';
+    document.getElementById('inHook').value='The next one is yours';
+  }
+  applyInputs();
+}
+
+function applyInputs(){
+  document.getElementById('v-name').textContent = document.getElementById('inName').value;
+  document.getElementById('v-endname').textContent = document.getElementById('inName').value;
+  document.getElementById('v-num').textContent = document.getElementById('inNum').value;
+  document.getElementById('v-ypill').textContent = document.getElementById('inRange').value;
+  document.getElementById('v-role').textContent = document.getElementById('inRole').value;
+  document.getElementById('v-hook').textContent = document.getElementById('inHook').value;
+  document.documentElement.style.setProperty('--accent', document.getElementById('inAccent').value);
+  document.documentElement.style.setProperty('--navy', document.getElementById('inNavy').value);
+}
+['inName','inNum','inRange','inRole','inHook','inAccent','inNavy'].forEach(id => document.getElementById(id).addEventListener('input', applyInputs));
+document.getElementById('inPhoto').addEventListener('change', e => {
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader(); r.onload = () => renderHalftone(r.result); r.readAsDataURL(f);
+});
+
+function show(id, on){ document.getElementById(id).style.opacity = on ? '1' : '0'; }
+function renderAt(tau){
+  const dark = tau >= 10.50;
+  stage.style.background = dark ? 'var(--dark-bg)' : 'var(--light-bg)';
+  document.getElementById('lockedHud').style.color = dark ? 'rgba(241,245,249,0.75)' : 'rgba(13,66,100,0.75)';
+  ['sc-years','sc-name','sc-mult','sc-onoff','sc-dots','sc-end'].forEach(id => show(id,false));
+  if(tau < 2.43){
+    show('sc-years',true);
+    document.getElementById('plus-spin').style.transform = `rotate(${(tau*260).toFixed(0)}deg)`;
+  } else if(tau < 10.50){ show('sc-name',true); }
+  else if(tau < 13.39){
+    show('sc-mult',true);
+    const cnt = tau<11.12?1:tau<11.73?2:tau<12.39?4:tau<12.83?8:18;
+    const cols = cnt===1?1:cnt<=8?2:3;
+    const g = document.getElementById('m-grid');
+    g.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+    document.getElementById('m-badge').textContent = '×'+cnt;
+    g.innerHTML = Array.from({length:cnt},(_,i)=>`<div class="g-card ${i>cnt*0.6?'dark':''}">Start</div>`).join('');
+  } else if(tau < 19.69){
+    show('sc-onoff',true);
+    const on = tau >= 18.41;
+    document.getElementById('oo-knob').style.transform = on ? 'translateX(44px)' : 'translateX(0)';
+    document.getElementById('oo-track').style.background = on ? 'var(--accent)' : '#1E293B';
+  } else if(tau < 24.00){
+    show('sc-dots',true);
+    const lvl = tau<20.68?1:tau<20.93?2:tau<21.33?4:tau<21.60?8:tau<22.10?45:180;
+    const cols = lvl===1?1:lvl===2?2:lvl===4?2:lvl===8?4:lvl===45?5:10;
+    const rows = Math.ceil(lvl/cols), r = lvl<=8?12:lvl===45?9:5;
+    document.getElementById('d-badge').textContent = '×'+lvl;
+    let h='';
+    for(let rr=0;rr<rows;rr++) for(let cc=0;cc<cols;cc++){
+      const px = cols===1?180:36+(cc/(cols-1))*288, py = rows===1?320:100+(rr/(rows-1))*440;
+      h += `<div style="position:absolute;left:${px-r}px;top:${py-r}px;width:${r*2}px;height:${r*2}px;border-radius:50%;background:#fff;"></div>`;
+    }
+    document.getElementById('d-box').innerHTML = h;
+  } else { show('sc-end',true); }
+
+  // Rounded-square hero dot moving smoothly with RMS energy glow!
+  const en = energy(tau);
+  const bx = 180 + Math.sin(tau*2.4)*95;
+  const by = 320 + Math.cos(tau*3.2)*125;
+  sq.style.left = (bx-8)+'px'; sq.style.top = (by-8)+'px';
+  sq.style.transform = `rotate(${(45+tau*90).toFixed(0)}deg) scale(${(0.95+0.25*en).toFixed(2)})`;
+  const beatHit = (tau*2.1)%1;
+  if(beatHit < 0.25 && en > 0.35){
+    rip.style.left=(bx-10)+'px'; rip.style.top=(by-10)+'px';
+    rip.style.opacity=((1-beatHit/0.25)*0.75).toFixed(2);
+    rip.style.transform=`rotate(45deg) scale(${(0.7+beatHit*8).toFixed(2)})`;
+  } else rip.style.opacity='0';
+
+  scrub.value = tau.toFixed(2);
+  document.getElementById('timeLbl').textContent = tau.toFixed(1)+'s';
+}
+
+function loop(ts){
+  if(!playing) return;
+  if(!lastTs) lastTs = ts;
+  t += (ts - lastTs)/1000; lastTs = ts;
+  if(t >= 31.32){ t = 0; bgm.currentTime = 0; }
+  renderAt(t);
+  requestAnimationFrame(loop);
+}
+document.getElementById('playBtn').onclick = () => {
+  playing = !playing;
+  document.getElementById('playBtn').textContent = playing ? '⏸ إيقاف' : '▶ تشغيل';
+  if(playing){
+    lastTs = 0;
+    if(document.getElementById('inAudio').value === 'ref'){ bgm.currentTime = t; bgm.play().catch(()=>{}); }
+    requestAnimationFrame(loop);
+  } else bgm.pause();
+};
+scrub.oninput = () => { t = parseFloat(scrub.value); if(playing) bgm.currentTime = t; renderAt(t); };
+renderAt(0);
+</script>
+</body>
+</html>
