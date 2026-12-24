@@ -133,6 +133,8 @@ s=re.sub(r'    // Scene 6: SINGLE Clean OFF.*?  \} else if \(idx === 6\) \{', ''
 p.write_text(s,encoding='utf-8')
 
 
+
+
 # ── V19 motion pass: continuous glossy ball, bounce physics and word-hit pulses ──
 s = p.read_text(encoding='utf-8')
 
@@ -164,18 +166,8 @@ s, css_count = re.subn(
 if css_count != 1:
     raise SystemExit('Motion upgrade could not replace the ball CSS block')
 
-s = replace_once(
-    s,
-    "      const hop = Math.sin(p * Math.PI) * 32;",
-    "      const hop = Math.sin(p * Math.PI) * 48;",
-    "word hop arc"
-)
-s = replace_once(
-    s,
-    "  let dotX = 180, dotY = 300, dotS = 1.0, dotOp = 1;",
-    "  let dotX = 180, dotY = 300, dotS = 1.0, dotOp = 1, wordHit = 0;",
-    "ball hit state"
-)
+s = replace_once(s, "      const hop = Math.sin(p * Math.PI) * 32;", "      const hop = Math.sin(p * Math.PI) * 48;", "word hop arc")
+s = replace_once(s, "  let dotX = 180, dotY = 300, dotS = 1.0, dotOp = 1;", "  let dotX = 180, dotY = 300, dotS = 1.0, dotOp = 1, wordHit = 0;", "ball hit state")
 s = replace_once(
     s,
     """    dotX = hop.x; dotY = hop.y; dotS = 1.0 + en * 0.25;
@@ -205,11 +197,9 @@ s = replace_once(
     : '0 0 22px var(--tpl-accent-glow)';""",
     "glossy ball shading"
 )
-s = replace_once(
-    s,
-    """  const rot = heroShape === 'diamond' ? 45 : 0;
-  heroGeo.style.opacity = dotOp.toFixed(3);
-  heroGeo.style.transform = \`translate(\${(dotX - 8).toFixed(1)}px, \${(dotY - 8).toFixed(1)}px) rotate(\${rot}deg) scale(\${dotS.toFixed(3)})\`;""",
+
+s, motion_count = re.subn(
+    r"  const rot = heroShape === 'diamond' \? 45 : 0;\n  heroGeo\.style\.opacity = dotOp\.toFixed\(3\);\n  heroGeo\.style\.transform = .*?;\n",
     """  const sceneStart = [0, 2.43, 5.10, 10.50, 13.40, 16.60, 19.70, 23.80][idx];
   const sceneElapsed = Math.max(0, tau - sceneStart);
   const bouncePhase = (sceneElapsed / 0.72) % 1;
@@ -223,18 +213,27 @@ s = replace_once(
   const scaleY = dotS * (1 - impact * 0.22 - wordHit * 0.10 + bounceArc * 0.13);
   const rot = heroShape === 'diamond' ? 45 : 0;
   heroGeo.style.opacity = dotOp.toFixed(3);
-  heroGeo.style.transform = \`translate(\${(dotX - 13).toFixed(1)}px, \${(dotY - 13).toFixed(1)}px) rotate(\${rot}deg) scaleX(\${scaleX.toFixed(3)}) scaleY(\${scaleY.toFixed(3)})\`;""",
-    "continuous bounce and squash-stretch"
-)
-s = replace_once(
+  heroGeo.style.transform = 'translate(' + (dotX - 13).toFixed(1) + 'px, ' + (dotY - 13).toFixed(1) + 'px) rotate(' + rot + 'deg) scaleX(' + scaleX.toFixed(3) + ') scaleY(' + scaleY.toFixed(3) + ')';
+""",
     s,
-    """  geoRing.style.opacity = rOp.toFixed(3);
-  geoRing.style.transform = \`translate(\${(dotX - 11).toFixed(1)}px, \${(dotY - 11).toFixed(1)}px) rotate(\${rot}deg) scale(\${rSc.toFixed(2)})\`;""",
+    count=1,
+    flags=re.S
+)
+if motion_count != 1:
+    raise SystemExit('Motion upgrade could not replace the ball transform block')
+
+s, ring_count = re.subn(
+    r"  geoRing\.style\.opacity = rOp\.toFixed\(3\);\n  geoRing\.style\.transform = .*?;\n",
     """  rOp = Math.max(rOp, wordHit * 0.86, impact * 0.5);
   rSc = Math.max(rSc, 0.7 + wordHit * 2.5, 0.7 + impact * 2.0);
   geoRing.style.opacity = rOp.toFixed(3);
-  geoRing.style.transform = \`translate(\${(dotX - 21).toFixed(1)}px, \${(dotY - 21).toFixed(1)}px) rotate(\${rot}deg) scale(\${rSc.toFixed(2)})\`;""",
-    "impact shockwave"
+  geoRing.style.transform = 'translate(' + (dotX - 21).toFixed(1) + 'px, ' + (dotY - 21).toFixed(1) + 'px) rotate(' + rot + 'deg) scale(' + rSc.toFixed(2) + ')';
+""",
+    s,
+    count=1,
+    flags=re.S
 )
+if ring_count != 1:
+    raise SystemExit('Motion upgrade could not replace the shockwave transform block')
 
 p.write_text(s, encoding='utf-8')
