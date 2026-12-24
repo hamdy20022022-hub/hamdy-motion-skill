@@ -1,0 +1,31 @@
+name: Extract V16 template
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Extract template into its own directory
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/hamdy-template hamdy-motion-template-v16
+          unzip -q hamdy-motion-template-V16-bilingual-github-vercel.zip -d /tmp/hamdy-template
+          cp -a /tmp/hamdy-template/hamdy-motion-template-v13-bilingual/. hamdy-motion-template-v16/
+          test -f hamdy-motion-template-v16/index.html
+          test -d hamdy-motion-template-v16/assets
+      - name: Commit extracted site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hamdy-motion-template-v16
+          if git diff --cached --quiet; then
+            echo "No extracted-file changes."
+          else
+            git commit -m "Add standalone Hamdy Motion V16 template"
+            git push
+          fi
