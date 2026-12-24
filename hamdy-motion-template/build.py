@@ -451,7 +451,7 @@ extra = r"""
 (function(){
 const $=id=>document.getElementById(id),prior=window.setLang;
 const pairs={
-'استوديو القالب V18':'Hamdy Motion Studio','العربية':'Arabic','استعادة صورة حمدي':'Restore Default Portrait',
+'استوديو القالب V18':'Hamdy Motion Studio','العربية':'Arabic','products':'المنتجات','menus & posters':'قوائم الطعام والملصقات','Music · Campaigns':'موسيقى · حملات','Selected work':'أعمال مختارة','things I\'ve built':'ما بنيته','design → code':'التصميم ← البرمجة','Claude Code':'كلود كود','استعادة صورة حمدي':'Restore Default Portrait',
 'الهوية والنص الافتتاحي':'Identity & Opening Text','النمو، الأدوات، والختام':'Growth, Tools & Closing',
 'بطاقات الأعمال الأربع (المشهد الثالث)':'Four Work Cards (Scene 3)','البطاقة 1':'Card 1','البطاقة 2':'Card 2','البطاقة 3':'Card 3','البطاقة 4':'Card 4',
 'مصفوفة الأنظمة (المشهد الرابع)':'Systems Matrix (Scene 4)','محتوى البطاقات المنقسمة (افصل بينها بفاصلة `،` أو `,`)':'Split Card Content (comma-separated)',
@@ -481,6 +481,7 @@ nodes.forEach(n=>{const v=n.nodeValue.trim();if(map[v])n.nodeValue=n.nodeValue.r
 Object.keys(defaults).forEach(id=>{const e=$(id),d=defaults[id];if(e&&(e.value===d[0]||e.value===d[1]))e.value=d[l==='en'?0:1];});
 const scene={'v-ysub':defaults.inYearsSub,'v-role':defaults.inRole,'v-s4title':defaults.inS4Title};
 Object.keys(scene).forEach(id=>{const e=$(id),d=scene[id];if(e&&(e.textContent===d[0]||e.textContent===d[1]))e.textContent=d[l==='en'?0:1];});
+const split=$('inSplitItems');if(split){const ar='شعارات، هوية بصرية، 3D، مونتاج، إعلانات، موشن جرافيك، تصوير منتجات، سوشيال ميديا، بوسترات، واجهات UI، تحريك، إخراج فني، تغليف، تايبوجرافي، عروض، أنيميشن';const en='Logos, branding, 3D, editing, ads, motion graphics, product photography, social media, posters, UI, animation, art direction, packaging, typography, presentations';if(split.value===ar||split.value===en)split.value=l==='en'?en:ar;}
 if($('langAr'))$('langAr').textContent=l==='en'?'Arabic':'العربية';
 if($('langEn'))$('langEn').textContent='English';
 const play=$('playBtn');if(play)play.textContent=l==='en'?(playing?'⏸ Pause':'▶ Play'):(playing?'⏸ إيقاف':'▶ تشغيل');
