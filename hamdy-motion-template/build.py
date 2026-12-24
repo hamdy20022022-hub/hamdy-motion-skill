@@ -248,7 +248,7 @@ word_motion = """  // The ball leads the headline: one landing, one revealed wor
   const animateHeading = (elementId, rawText, startAt, stepAt) => {
     const el = document.getElementById(elementId);
     if (!el || !rawText || !rawText.trim()) return;
-    const words = rawText.trim().split(/\\\\s+/).filter(Boolean);
+    const words = rawText.trim().split(/\\\s+/).filter(Boolean);
     el.innerHTML = buildWordsHtml(rawText, 'ball-word', tau, startAt, stepAt, true);
     const times = words.map((_, i) => startAt + i * stepAt);
     const hop = hopAboveWord(el, '.ball-word', times, tau, dotX, dotY);
@@ -316,7 +316,7 @@ s = s.replace(
   const impact""",
     1
 )
-s = s.replace("split(/\\\\\\\\s+/)", "split(/\\\\s+/)", 1)
+s = s.replace("split(/\\\\\\\s+/)", "split(/\\\s+/)", 1)
 p.write_text(s, encoding='utf-8')
 
 
@@ -385,7 +385,7 @@ function hmTranslate(language){
  const english=language==='en';
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const list=[];
  while(walker.nextNode())list.push(walker.currentNode);
- list.forEach(node=>{const raw=node.nodeValue.trim();if(!raw)return;if(!node.__hmOriginal)node.__hmOriginal=node.nodeValue;const original=node.__hmOriginal.trim();const leading=node.__hmOriginal.match(/^\\s*/)[0],trailing=node.__hmOriginal.match(/\\s*$/)[0];node.nodeValue=leading+(english?(hmI18n[original]||original):original)+trailing;});
+ list.forEach(node=>{const raw=node.nodeValue.trim();if(!raw)return;if(!node.__hmOriginal)node.__hmOriginal=node.nodeValue;const original=node.__hmOriginal.trim();const leading=node.__hmOriginal.match(/^\s*/)[0],trailing=node.__hmOriginal.match(/\s*$/)[0];node.nodeValue=leading+(english?(hmI18n[original]||original):original)+trailing;});
  document.documentElement.lang=language;document.documentElement.dir=english?'ltr':'rtl';
  document.title=english?'Hamdy Motion Studio V20 — Pro Motion Template':'استوديو موشن حمدي V20 — قالب احترافي';
  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
