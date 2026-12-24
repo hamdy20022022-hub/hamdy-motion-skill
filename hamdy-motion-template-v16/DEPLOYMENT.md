@@ -1,0 +1,1 @@
+Standalone Hamdy Motion V16 bilingual template. This directory is the Vercel project root.
