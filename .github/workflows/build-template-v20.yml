@@ -1,0 +1,41 @@
+name: Build standalone Hamdy Motion V20
+on:
+  push:
+    branches: [template-pro-upgrade-v20]
+    paths:
+      - "hamdy-motion-template/build.py"
+      - "hamdy-motion-template-V18-ref-sync-github-vercel.zip"
+      - ".github/workflows/build-template-v20.yml"
+  workflow_dispatch:
+    branches: [template-pro-upgrade-v20]
+permissions:
+  contents: write
+jobs:
+  build-template:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: template-pro-upgrade-v20
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the standalone editor and restore assets
+        run: |
+          set -euo pipefail
+          python hamdy-motion-template/build.py
+          test -s hamdy-motion-template/index.html
+          test -d hamdy-motion-template/assets
+          test -s hamdy-motion-template/assets/hamdy_hero_opt.jpg
+      - name: Commit generated site files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hamdy-motion-template/index.html hamdy-motion-template/assets hamdy-motion-template/build.py
+          if git diff --cached --quiet; then
+            echo "No generated changes."
+          else
+            git commit -m "build: publish Hamdy Motion V20 standalone editor"
+            git push origin HEAD:template-pro-upgrade-v20
+          fi
