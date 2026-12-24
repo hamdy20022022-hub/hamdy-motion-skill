@@ -1,0 +1,646 @@
+--- hamdy-motion-template-v18-ref-sync/index.html
++++ hamdy-motion-template-v18-ref-sync/index.html
+@@ -275,39 +275,7 @@
+     text-align: center; font-size: 12px; font-weight: 700; color: #94A3B8;
+   }
+ 
+-  /* ── Scene 6: SINGLE Clean OFF → ON Toggle (NEVER toggles back!) ── */
+-  .s6-wrap {
+-    position: absolute; inset: 0; display: flex; flex-direction: column;
+-    align-items: center; justify-content: center; padding: 0 24px; text-align: center;
+-  }
+-  .s6-eyebrow { font-size: 12.5px; font-weight: 700; color: #94A3B8; margin-bottom: 6px; }
+-  .s6-title { font-size: 28px; font-weight: 900; color: #FFFFFF; margin-bottom: 26px; }
+-  .oo-row { display: flex; align-items: center; justify-content: center; gap: 14px; direction: ltr; }
+-  .oo-lbl { font-family: ui-monospace, monospace; font-size: 13px; font-weight: 900; letter-spacing: 1.5px; color: #64748B; transition: color .25s; }
+-  .oo-lbl.active { color: #FFFFFF; }
+-  .oo-track {
+-    width: 112px; height: 54px; border-radius: 999px;
+-    background: #1E293B; border: 2px solid rgba(255,255,255,0.16);
+-    position: relative; transition: background .25s, box-shadow .25s, border-color .25s;
+-  }
+-  .oo-track.is-on {
+-    background: var(--tpl-accent); border-color: rgba(255,255,255,0.7);
+-    box-shadow: 0 0 36px var(--tpl-accent-glow);
+-  }
+-  .oo-knob {
+-    width: 42px; height: 42px; border-radius: 50%; background: #FFFFFF;
+-    position: absolute; top: 4px; left: 4px;
+-    box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+-    transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+-  }
+-  .oo-track.is-on .oo-knob { transform: translateX(58px); }
+-  .s6-caption { font-size: 22px; font-weight: 900; color: var(--tpl-accent); margin-top: 22px; min-height: 30px; }
+-  .s6-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 12px; }
+-  .s6-chips span {
+-    font-size: 11px; font-weight: 700; color: #CBD5E1;
+-    padding: 4px 10px; border-radius: 999px;
+-    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+-  }
++  /* Scene 6 reference-match styles are defined with the shared motion system below. */
+ 
+   /* ── Scene 7: Dot Matrix Multiplication → Morphs into Halftone Portrait! ── */
+   .s7-badge {
+@@ -344,6 +312,31 @@
+   .s8-sign { margin-top: 8px; opacity: 0; }
+   .s8-name { font-size: 20px; font-weight: 900; color: #FFFFFF; }
+   .s8-handle { font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; color: var(--tpl-accent); margin-top: 2px; }
++  /* Reference-matched case-study and product-tool scenes */
++  .s3-head { top: 58px; text-align: center; }
++  .s3-head.products { top: 52px; text-align: left; }
++  .s3-head.products .s3-title { font-size: 22px; }
++  .s3-card { top: 214px; left: 58px; right: 58px; height: 172px; border-radius: 18px; }
++  .s3-foot { bottom: 118px; }
++  .s3-card .s3-ctitle { font-size: 23px; }
++  .s3-card .s3-csub { font-size: 11px; }
++  .s4-count { display: none; }
++  .s6-wrap { position:absolute; inset:0; padding:94px 24px 58px; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; text-align:center; }
++  .s6-eyebrow { align-self:flex-start; font-size:10px; font-weight:700; color:#94A3B8; letter-spacing:.4px; }
++  .s6-title { font-size:28px; font-weight:900; color:#FFFFFF; margin:8px 0 24px; }
++  .s6-feature { width:248px; height:176px; border-radius:18px; border:1px solid rgba(255,255,255,.14); background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025)); box-shadow:0 18px 42px rgba(0,0,0,.28); display:flex; align-items:center; justify-content:center; overflow:hidden; }
++  .s6-caption { font-size:22px; font-weight:900; color:#FFFFFF; margin-top:18px; min-height:28px; }
++  .s6-chips { display:flex; gap:7px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
++  .s6-chips span { font-size:10px; font-weight:800; color:#CBD5E1; padding:5px 9px; border:1px solid rgba(255,255,255,.14); border-radius:8px; background:rgba(255,255,255,.06); }
++  .s6-code-window { width:190px; padding:12px; border-radius:12px; background:#090F18; border:1px solid rgba(255,255,255,.12); text-align:left; }
++  .s6-code-window i { display:block; height:5px; border-radius:8px; margin:8px 0; background:linear-gradient(90deg,var(--tpl-accent),rgba(255,255,255,.18)); }
++  .s6-plugin-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; width:190px; }
++  .s6-plugin-grid span { padding:13px 5px; border-radius:10px; background:#F8FAFC; color:#0B2540; font-size:10px; font-weight:900; }
++  .s6-chat { width:202px; padding:12px; border-radius:12px; background:#0B1220; border:1px solid rgba(255,255,255,.12); color:#E2E8F0; text-align:left; font-size:11px; }
++  .s6-chat b { display:block; color:var(--tpl-accent); margin-bottom:10px; font-size:12px; }
++  .s6-chat span { display:block; padding:7px 9px; margin-top:6px; border-radius:8px; background:rgba(255,255,255,.07); }
++  .s7-badge { display:none; }
++
+ 
+   /* ── Choreographed Hopping Dot / Geometric Hero ── */
+   #hero-geo {
+@@ -543,13 +536,13 @@
+     <div class="hero-profile">
+       <div class="avatar-ring"><img src="./assets/hamdy_hero_opt.jpg" alt="حمدي يحيى" /></div>
+       <div class="hero-copy">
+-        <h1>قالب موشن حمدي V18 — مطابق للفيديو المرجعي</h1>
+-        <p>النقطة تقفز فوق كل كلمة عند ظهورها، بطاقات وانقسامات قابلة للتعديل بالكامل، مفتاح ON واحد نظيف، وبورتريه هافتون احترافي بدون قص.</p>
++        <h1>Hamdy Motion — Reference Match</h1>
++        <p>نفس تسلسل الفيديو المرجعي: نقطة موشن موجّهة، بطاقات أعمال، أنظمة، منحنى نمو، أدوات رقمية، ومشهد الفريق والختام الهافتون.</p>
+       </div>
+     </div>
+     <div style="display:flex;gap:8px;flex-wrap:wrap;">
+       <div class="status-chip"><span class="status-dot" id="photoDot"></span><span id="photoStatusLbl">صورة حمدي الافتراضية</span></div>
+-      <div class="status-chip"><span style="color:#7DD3FC;">●</span><span id="activePalLbl">أزرق جليدي</span></div>
++      <div class="status-chip"><span style="color:#F8951D;">●</span><span id="activePalLbl">أزرق جليدي</span></div>
+     </div>
+   </section>
+ 
+@@ -573,8 +566,8 @@
+                 <div class="figma-box" id="s1Box">
+                   <div class="handle h1"></div><div class="handle h2"></div>
+                   <div class="handle h3"></div><div class="handle h4"></div>
+-                  <div class="s1-num"><span id="v-num">3</span><span class="s1-plus" id="s1Plus">+</span></div>
+-                  <div class="s1-sub rtl-t" id="v-ysub">سنوات في التصميم</div>
++                  <div class="s1-num"><span id="v-num">6</span><span class="s1-plus" id="s1Plus">+</span></div>
++                  <div class="s1-sub ltr-t" id="v-ysub">سنوات في التصميم</div>
+                 </div>
+                 <div class="s1-pill ltr-t" id="v-ypill">2023 → 2026</div>
+               </div>
+@@ -584,50 +577,47 @@
+             <div class="scene" id="sc2">
+               <div class="s2-wrap">
+                 <div class="s2-box" id="s2Box">
+-                  <div class="s2-row rtl-t" id="s2HiRow"></div>
+-                  <div class="s2-name-row rtl-t" id="s2NameRow"></div>
+-                  <div class="s2-role rtl-t" id="v-role">مصمم جرافيكي • هويات • 3D</div>
++                  <div class="s2-row ltr-t" id="s2HiRow"></div>
++                  <div class="s2-name-row ltr-t" id="s2NameRow"></div>
++                  <div class="s2-role ltr-t" id="v-role">مصمم جرافيكي • هويات • 3D</div>
+                 </div>
+               </div>
+             </div>
+ 
+-            <!-- Scene 3: 3 Editable White Showcase Cards -->
++            <!-- Scene 3: Menus & Posters → four product case studies -->
+             <div class="scene" id="sc3">
+-              <div class="s3-head">
+-                <div class="s3-eyebrow rtl-t" id="v-s3eye">أصمّم وأنفّذ</div>
+-                <div class="s3-title rtl-t" id="v-s3title">شعارات • 3D • تصوير</div>
++              <div class="s3-head" id="s3Head">
++                <div class="s3-eyebrow ltr-t" id="v-s3eye">products</div>
++                <div class="s3-title ltr-t" id="v-s3title">menus &amp; posters</div>
+               </div>
+               <div class="s3-card" id="s3Card">
+-                <div class="s3-dots" id="s3Dots"><i class="on"></i><i></i><i></i></div>
++                <div class="s3-dots" id="s3Dots"><i class="on"></i><i></i><i></i><i></i></div>
+                 <div class="s3-mini-bars"><span></span><span style="width:92%;"></span><span style="width:54%;"></span></div>
+-                <div class="s3-ctitle rtl-t" id="v-cTitle">الشعارات والهوية البصرية</div>
+-                <div class="s3-csub rtl-t" id="v-cSub">نظام بصري متكامل من الصفر</div>
+-              </div>
+-              <div class="s3-foot rtl-t">
+-                <span id="v-cFoot">تصميم وهويات بصرية</span>
+-                <span class="s3-year" id="v-cYear">2023</span>
++                <div class="s3-ctitle ltr-t" id="v-cTitle">Warner Music</div>
++                <div class="s3-csub ltr-t" id="v-cSub">Music · Campaigns</div>
+               </div>
++              <div class="s3-foot ltr-t" id="s3Foot"><span id="v-cFoot">Selected work</span><span class="s3-year" id="v-cYear">2021</span></div>
+             </div>
+ 
+             <!-- Scene 4: Dark Multiply / Split Editable Cards -->
+             <div class="scene" id="sc4">
+               <div class="s4-head">
+-                <div class="s4-eyebrow rtl-t" id="v-s4eye">أدمج بين</div>
+-                <div class="s4-title rtl-t" id="v-s4title">التصميم والتصوير والمونتاج</div>
++                <div class="s4-eyebrow ltr-t" id="v-s4eye">things I've built</div>
++                <div class="s4-title ltr-t" id="v-s4title">systems</div>
+               </div>
+               <div class="s4-count" id="s4Count">×1</div>
+               <div class="s4-grid" id="s4Grid"></div>
+-              <div class="s4-foot rtl-t" id="v-s4foot">أنظمة بصرية قابلة للتوسع</div>
++              <div class="s4-foot ltr-t" id="v-s4foot">Scalable design systems</div>
+             </div>
+ 
+             <!-- Scene 5: Exponential Growth Curve + Counter -->
+             <div class="scene" id="sc5">
+               <div class="s5-head">
+-                <div class="s4-eyebrow rtl-t" id="v-s5eye">مسيرتي الإبداعية</div>
+-                <div class="s4-title rtl-t" id="v-s5title">تطور يتضاعف</div>
++                <div class="s4-eyebrow ltr-t" id="v-s5eye">things I've built</div>
++                <div class="s4-title ltr-t" id="v-s5title">FixelCloud</div>
+               </div>
+               <div class="s5-val ltr-t" id="s5Val">0%</div>
+-              <div class="s5-sub rtl-t" id="v-s5sub">شغف ودقة في كل تفصيلة</div>
++              <div class="s5-sub ltr-t" id="v-s5sub">agency revenue</div>
+               <svg class="s5-svg" viewBox="0 0 320 220">
+                 <defs>
+                   <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+@@ -638,29 +628,25 @@
+                 <path id="s5Area" d="" fill="url(#areaGrad)" />
+                 <path id="s5Path" d="M 10 205 Q 155 188 308 26" fill="none" stroke="var(--tpl-accent)" stroke-width="5" stroke-linecap="round" />
+               </svg>
+-              <div class="s5-foot rtl-t" id="v-s5foot">تطور مستمر عاماً بعد عام</div>
++              <div class="s5-foot ltr-t" id="v-s5foot">10+ enterprise projects in 2 years</div>
+             </div>
+ 
+-            <!-- Scene 6: SINGLE Clean OFF → ON Toggle (NO double toggle!) -->
++            <!-- Scene 6: Design → Code → Claude Code → Plugins → Jarvis -->
+             <div class="scene" id="sc6">
+               <div class="s6-wrap">
+-                <div class="s6-eyebrow rtl-t" id="v-s6eye">أدواتي</div>
+-                <div class="s6-title rtl-t" id="v-s6title">الفكرة ← التنفيذ</div>
+-                <div class="oo-row">
+-                  <span class="oo-lbl active" id="ooLblOff">OFF</span>
+-                  <div class="oo-track" id="ooTrack"><div class="oo-knob"></div></div>
+-                  <span class="oo-lbl" id="ooLblOn">ON</span>
+-                </div>
+-                <div class="s6-caption rtl-t" id="v-ooCap">تصميم + ذكاء اصطناعي</div>
+-                <div class="s6-chips rtl-t" id="s6Chips"></div>
++                <div class="s6-eyebrow ltr-t" id="v-s6eye">things I've built</div>
++                <div class="s6-title ltr-t" id="v-s6title">design → code</div>
++                <div class="s6-feature" id="s6Feature"></div>
++                <div class="s6-caption ltr-t" id="v-ooCap">Claude Code</div>
++                <div class="s6-chips ltr-t" id="s6Chips"></div>
+               </div>
+             </div>
+ 
+             <!-- Scene 7: Dot Matrix Multiplication → Morph into Halftone Portrait -->
+             <div class="scene" id="sc7">
+-              <div class="s7-badge" id="s7Badge">×1</div>
++              <div class="s7-badge" id="s7Badge"></div>
+               <div class="s7-grid-layer" id="s7Dots"></div>
+-              <div class="s7-label rtl-t" id="s7Label">نقطة واحدة</div>
++              <div class="s7-label ltr-t" id="s7Label">1 designer</div>
+             </div>
+ 
+             <!-- Scene 8: Pro Pixel/Halftone Portrait + Hopping-Dot Closing Hook -->
+@@ -670,11 +656,11 @@
+                 <img id="orig-portrait" alt="Portrait" />
+               </div>
+               <div class="s8-footer">
+-                <div class="s8-tiny rtl-t" id="v-s8tiny">3+ سنوات في التصميم</div>
+-                <div class="s8-hook-row rtl-t" id="s8HookRow"></div>
++                <div class="s8-tiny ltr-t" id="v-s8tiny">6+ years of design</div>
++                <div class="s8-hook-row ltr-t" id="s8HookRow"></div>
+                 <div class="s8-sign" id="s8Sign">
+-                  <div class="s8-name rtl-t" id="v-endname">حمدي يحيى</div>
+-                  <div class="s8-handle ltr-t" id="v-handle">@7mdyd</div>
++                  <div class="s8-name ltr-t" id="v-endname">Hammad Mahmood</div>
++                  <div class="s8-handle ltr-t" id="v-handle">Product Designer · Design Director</div>
+                 </div>
+               </div>
+             </div>
+@@ -698,11 +684,11 @@
+         <div class="scene-pills" id="scenePills">
+           <button type="button" class="sc-pill active" data-t="1.2">1 · البداية</button>
+           <button type="button" class="sc-pill" data-t="4.1">2 · الاسم</button>
+-          <button type="button" class="sc-pill" data-t="7.4">3 · البطاقات</button>
+-          <button type="button" class="sc-pill" data-t="12.5">4 · التضاعف</button>
+-          <button type="button" class="sc-pill" data-t="15.8">5 · النمو</button>
+-          <button type="button" class="sc-pill" data-t="18.6">6 · ON واحد</button>
+-          <button type="button" class="sc-pill" data-t="22.1">7 · المصفوفة</button>
++          <button type="button" class="sc-pill" data-t="7.8">3 · المنتجات</button>
++          <button type="button" class="sc-pill" data-t="12.0">4 · الأنظمة</button>
++          <button type="button" class="sc-pill" data-t="15.0">5 · FixelCloud</button>
++          <button type="button" class="sc-pill" data-t="19.0">6 · Design → Code</button>
++          <button type="button" class="sc-pill" data-t="22.4">7 · الفريق</button>
+           <button type="button" class="sc-pill" data-t="26.8">8 · البورتريه</button>
+         </div>
+       </div>
+@@ -721,75 +707,84 @@
+       <div class="tab-pane active" id="pane-texts">
+         <div class="sec-title">الهوية والنص الافتتاحي</div>
+         <div class="grid-2">
+-          <div class="field"><label>التحية</label><input id="inHi" type="text" value="أهلاً، أنا" /></div>
+-          <div class="field"><label>الاسم</label><input id="inName" type="text" value="حمدي يحيى" /></div>
++          <div class="field"><label>التحية</label><input id="inHi" type="text" value="Hi, I'm" /></div>
++          <div class="field"><label>الاسم</label><input id="inName" type="text" value="Hammad Mahmood" /></div>
+         </div>
+-        <div class="field"><label>التخصص / الوصف</label><input id="inRole" type="text" value="مصمم جرافيكي • هويات • 3D" /></div>
++        <div class="field"><label>التخصص / الوصف</label><input id="inRole" type="text" value="Product Designer · Design Director" /></div>
+         <div class="grid-3">
+-          <div class="field"><label>عدد السنوات</label><input id="inNum" type="text" value="3" /></div>
+-          <div class="field"><label>عنوان السنوات</label><input id="inYearsSub" type="text" value="سنوات في التصميم" /></div>
+-          <div class="field"><label>النطاق</label><input id="inRange" type="text" dir="ltr" value="2023 → 2026" /></div>
++          <div class="field"><label>عدد السنوات</label><input id="inNum" type="text" value="6" /></div>
++          <div class="field"><label>عنوان السنوات</label><input id="inYearsSub" type="text" value="years of design" /></div>
++          <div class="field"><label>النطاق</label><input id="inRange" type="text" dir="ltr" value="6+" /></div>
+         </div>
+ 
+-        <div class="sec-title">النمو ومفتاح ON/OFF والختام</div>
++        <div class="sec-title">النمو، الأدوات، والختام</div>
+         <div class="grid-2">
+-          <div class="field"><label>عنوان النمو</label><input id="inS5Title" type="text" value="تطور يتضاعف" /></div>
+-          <div class="field"><label>رقم النمو النهائي</label><input id="inS5Val" type="text" dir="ltr" value="100%" /></div>
++          <div class="field"><label>عنوان النمو</label><input id="inS5Title" type="text" value="FixelCloud" /></div>
++          <div class="field"><label>رقم النمو النهائي</label><input id="inS5Val" type="text" dir="ltr" value="$800K" /></div>
+         </div>
+         <div class="grid-2">
+-          <div class="field"><label>عنوان التحول (ON)</label><input id="inOOTitle" type="text" value="تصميم + ذكاء اصطناعي" /></div>
+-          <div class="field"><label>رسالة الختام</label><input id="inHook" type="text" value="هويتك القادمة تبدأ هنا" /></div>
++          <div class="field"><label>عنوان مشهد التصميم والكود</label><input id="inS6Title" type="text" value="design → code" /></div>
++          <div class="field"><label>اسم الأداة الأولى</label><input id="inOOTitle" type="text" value="Claude Code" /></div>
++          <div class="field"><label>رسالة الختام</label><input id="inHook" type="text" value="The next one is yours" /></div>
+         </div>
+         <div class="grid-2">
+-          <div class="field"><label>الحساب / التوقيع</label><input id="inHandle" type="text" dir="ltr" value="@7mdyd" /></div>
+-          <div class="field"><label>أدوات تحت ON (بفاصلة)</label><input id="inTools" type="text" value="فوتوشوب، إليستريتور، 3D، موشن" /></div>
++          <div class="field"><label>الحساب / التوقيع</label><input id="inHandle" type="text" dir="ltr" value="Product Designer · Design Director" /></div>
++          <div class="field"><label>المراحل التالية (بفاصلة)</label><input id="inTools" type="text" value="Plugins & extensions, Jarvis, 1 designer" /></div>
+         </div>
+       </div>
+ 
+       <!-- Tab 2: Editable Showcase Cards & Split Tiles! -->
+       <div class="tab-pane" id="pane-cards">
+-        <div class="sec-title">بطاقات العرض الـ 3 (المشهد الثالث)</div>
++        <div class="sec-title">بطاقات الأعمال الأربع (المشهد الثالث)</div>
+         <div class="card-editor">
+           <div class="card-editor-hd">البطاقة 1</div>
+           <div class="grid-3">
+-            <div class="field"><label>السنة</label><input id="c1Year" type="text" dir="ltr" value="2023" /></div>
+-            <div class="field"><label>العنوان</label><input id="c1Title" type="text" value="الشعارات والهوية البصرية" /></div>
+-            <div class="field"><label>الوصف</label><input id="c1Sub" type="text" value="نظام بصري متكامل من الصفر" /></div>
++            <div class="field"><label>السنة</label><input id="c1Year" type="text" dir="ltr" value="2021" /></div>
++            <div class="field"><label>العنوان</label><input id="c1Title" type="text" value="Warner Music" /></div>
++            <div class="field"><label>الوصف</label><input id="c1Sub" type="text" value="Music · Campaigns" /></div>
+           </div>
+         </div>
+         <div class="card-editor">
+           <div class="card-editor-hd">البطاقة 2</div>
+           <div class="grid-3">
+-            <div class="field"><label>السنة</label><input id="c2Year" type="text" dir="ltr" value="2024" /></div>
+-            <div class="field"><label>العنوان</label><input id="c2Title" type="text" value="إعلانات 3D والأنيميشن" /></div>
+-            <div class="field"><label>الوصف</label><input id="c2Sub" type="text" value="تحريك احترافي يلفت الانتباه" /></div>
++            <div class="field"><label>السنة</label><input id="c2Year" type="text" dir="ltr" value="2023" /></div>
++            <div class="field"><label>العنوان</label><input id="c2Title" type="text" value="American Express" /></div>
++            <div class="field"><label>الوصف</label><input id="c2Sub" type="text" value="Brand · Digital" /></div>
+           </div>
+         </div>
+         <div class="card-editor">
+           <div class="card-editor-hd">البطاقة 3</div>
+           <div class="grid-3">
+-            <div class="field"><label>السنة</label><input id="c3Year" type="text" dir="ltr" value="2025" /></div>
+-            <div class="field"><label>العنوان</label><input id="c3Title" type="text" value="تصوير منتجات ومونتاج" /></div>
+-            <div class="field"><label>الوصف</label><input id="c3Sub" type="text" value="تصميم يوقف التمرير ويحكي قصتك" /></div>
++            <div class="field"><label>السنة</label><input id="c3Year" type="text" dir="ltr" value="2020" /></div>
++            <div class="field"><label>العنوان</label><input id="c3Title" type="text" value="Fiserv" /></div>
++            <div class="field"><label>الوصف</label><input id="c3Sub" type="text" value="Fintech · Products" /></div>
++          </div>
++        </div>
++        <div class="card-editor">
++          <div class="card-editor-hd">البطاقة 4</div>
++          <div class="grid-3">
++            <div class="field"><label>السنة</label><input id="c4Year" type="text" dir="ltr" value="2021" /></div>
++            <div class="field"><label>العنوان</label><input id="c4Title" type="text" value="Macy's" /></div>
++            <div class="field"><label>الوصف</label><input id="c4Sub" type="text" value="Retail · Digital" /></div>
+           </div>
+         </div>
+ 
+-        <div class="sec-title">بطاقات الانقسام والتضاعف (المشهد الرابع ×1 → ×16)</div>
++        <div class="sec-title">مصفوفة الأنظمة (المشهد الرابع)</div>
+         <div class="field">
+           <label>عنوان المشهد</label>
+-          <input id="inS4Title" type="text" value="التصميم والتصوير والمونتاج" />
++          <input id="inS4Title" type="text" value="systems" />
+         </div>
+         <div class="field">
+           <label>محتوى البطاقات المنقسمة (افصل بينها بفاصلة `،` أو `,`)</label>
+-          <textarea id="inSplitItems">شعارات، هوية بصرية، 3D، مونتاج، إعلانات، موشن جرافيك، تصوير منتجات، سوشيال ميديا، بوسترات، واجهات UI، تحريك، إخراج فني، تغليف، تايبوجرافي، عروض، أنيميشن</textarea>
++          <textarea id="inSplitItems">Brand systems, Design systems, UI kits, Components, Product systems, Motion systems, Tokens, Guidelines, Patterns</textarea>
+         </div>
+ 
+         <div class="sec-title">نصوص مراحل البكسلات / المصفوفة (المشهد السابع)</div>
+         <div class="grid-2">
+-          <div class="field"><label>المرحلة 1</label><input id="inM1" type="text" value="نقطة واحدة" /></div>
+-          <div class="field"><label>المرحلة 2</label><input id="inM2" type="text" value="تتضاعف" /></div>
+-          <div class="field"><label>المرحلة 3</label><input id="inM3" type="text" value="ويتطور الأثر" /></div>
+-          <div class="field"><label>المرحلة 4</label><input id="inM4" type="text" value="بكسلات تصنع صورتك" /></div>
++          <div class="field"><label>المرحلة 1</label><input id="inM1" type="text" value="1 designer" /></div>
++          <div class="field"><label>المرحلة 2</label><input id="inM2" type="text" value="team hired" /></div>
++          <div class="field"><label>المرحلة 3</label><input id="inM3" type="text" value="and growing" /></div>
++          <div class="field"><label>المرحلة 4</label><input id="inM4" type="text" value="and growing" /></div>
+         </div>
+       </div>
+ 
+@@ -889,12 +884,13 @@
+   { id:'indigo',  ar:'بنفسجي ملكي',  en:'Royal Indigo',   subAr:'إبداعي · أنيق', subEn:'Creative',       primary:'#1E1B4B', accent:'#818CF8', light:'#EEF2FF', light2:'#E0E7FF', dark:'#070618', dark2:'#1E1B4B', grid:'rgba(30,27,75,0.055)' },
+   { id:'emerald', ar:'زمردي هادئ',   en:'Calm Emerald',   subAr:'عصري · مريح',   subEn:'Fresh · Calm',   primary:'#064E3B', accent:'#34D399', light:'#ECFDF5', light2:'#D1FAE5', dark:'#02130F', dark2:'#06352A', grid:'rgba(6,78,59,0.055)' },
+   { id:'slate',   ar:'تيتانيوم فاخر',en:'Titanium Slate', subAr:'بسيط · راقٍ',   subEn:'Minimal · Pro',  primary:'#1E293B', accent:'#94A3B8', light:'#F8FAFC', light2:'#E2E8F0', dark:'#090D16', dark2:'#1E293B', grid:'rgba(30,41,59,0.05)' },
+-  { id:'hamdy',   ar:'كلاسيك حمدي',  en:'Hamdy Classic',  subAr:'كحلي + برتقالي',subEn:'Navy + Orange',  primary:'#0D4264', accent:'#F8951D', light:'#F3F0E8', light2:'#E5DFD2', dark:'#03080F', dark2:'#061D2E', grid:'rgba(13,66,100,0.055)' }
++  { id:'hamdy',   ar:'كلاسيك حمدي',  en:'Hamdy Classic',  subAr:'كحلي + برتقالي',subEn:'Navy + Orange',  primary:'#0D4264', accent:'#F8951D', light:'#F3F0E8', light2:'#E5DFD2', dark:'#03080F', dark2:'#061D2E', grid:'rgba(13,66,100,0.055)' },
++  { id:'reference', ar:'مطابقة الفيديو', en:'Reference Orange', subAr:'أسود + برتقالي', subEn:'Black + Orange', primary:'#111111', accent:'#F8951D', light:'#F4F4F1', light2:'#E8E7E1', dark:'#050505', dark2:'#111111', grid:'rgba(17,17,17,0.055)' }
+ ];
+ 
+-let lang = 'ar', playing = false, t = 1.2, lastTs = 0, heroShape = 'circle', activePalId = 'ice';
+-let customPhotoDataUrl = null, loadedPortraitImg = null, accentRgb = [56, 189, 248];
+-let pulseTimes = [0.42, 1.35, 2.55, 2.95, 3.35, 3.78, 4.18, 6.2, 7.6, 9.0, 10.6, 11.7, 12.8, 15.85, 18.1, 20.6, 21.8, 25.0, 25.55, 26.1, 26.65];
++let lang = 'ar', playing = false, t = 1.2, lastTs = 0, heroShape = 'circle', activePalId = 'reference';
++let customPhotoDataUrl = null, loadedPortraitImg = null, accentRgb = [248, 149, 29];
++let pulseTimes = [0.42, 1.35, 2.55, 2.95, 3.35, 3.78, 4.18, 6.2, 7.6, 9.0, 10.6, 11.7, 12.8, 15.85, 17.1, 17.7, 18.6, 19.6, 20.6, 21.4, 22.1, 22.65, 25.0, 25.55, 26.1, 26.65];
+ 
+ const stage = document.getElementById('stage');
+ const stageScaler = document.getElementById('stageScaler');
+@@ -1074,11 +1070,11 @@
+   else if (tau < 10.50) idx = 2;
+   else if (tau < 13.40) idx = 3;
+   else if (tau < 16.60) idx = 4;
+-  else if (tau < 19.70) idx = 5;
++  else if (tau < 21.55) idx = 5;
+   else if (tau < 23.80) idx = 6;
+   else idx = 7;
+ 
+-  const labels = ['01 / 08 · INTRO','02 / 08 · NAME','03 / 08 · CARDS','04 / 08 · SPLIT ×','05 / 08 · GROWTH','06 / 08 · ON SWITCH','07 / 08 · MATRIX','08 / 08 · PORTRAIT'];
++  const labels = ['01 / 08 · INTRO','02 / 08 · NAME','03 / 08 · PRODUCTS','04 / 08 · SYSTEMS','05 / 08 · GROWTH','06 / 08 · DESIGN → CODE','07 / 08 · TEAM','08 / 08 · PORTRAIT'];
+   document.getElementById('hudScene').textContent = labels[idx];
+   document.querySelectorAll('.sc-pill').forEach((p, i) => p.classList.toggle('active', i === idx));
+   for (let i = 1; i <= 8; i++) {
+@@ -1124,49 +1120,64 @@
+     // Update pulse triggers dynamically
+     if (allCount > 0 && Math.abs(tau - (times[times.length - 1])) < 0.04) dotS = 1.4;
+   } else if (idx === 2) {
+-    // Scene 3: 3 Editable White Showcase Cards
+-    const cIdx = tau < 6.9 ? 0 : tau < 8.7 ? 1 : 2;
++    // Scene 3: section title, then four product case studies.
++    const intro = tau < 5.85;
++    const cIdx = tau < 7.05 ? 0 : tau < 8.20 ? 1 : tau < 9.35 ? 2 : 3;
+     const cards = [
+-      { y: document.getElementById('c1Year').value, t: document.getElementById('c1Title').value, s: document.getElementById('c1Sub').value },
+-      { y: document.getElementById('c2Year').value, t: document.getElementById('c2Title').value, s: document.getElementById('c2Sub').value },
+-      { y: document.getElementById('c3Year').value, t: document.getElementById('c3Title').value, s: document.getElementById('c3Sub').value }
++      {y:document.getElementById('c1Year').value,t:document.getElementById('c1Title').value,s:document.getElementById('c1Sub').value},
++      {y:document.getElementById('c2Year').value,t:document.getElementById('c2Title').value,s:document.getElementById('c2Sub').value},
++      {y:document.getElementById('c3Year').value,t:document.getElementById('c3Title').value,s:document.getElementById('c3Sub').value},
++      {y:document.getElementById('c4Year').value,t:document.getElementById('c4Title').value,s:document.getElementById('c4Sub').value}
+     ];
+-    const cStart = cIdx === 0 ? 5.10 : cIdx === 1 ? 6.90 : 8.70;
+-    const cp = easeOutBack(seg(tau, cStart, cStart + 0.45));
+-    document.getElementById('s3Card').style.transform = `translateY(${((1 - cp) * 28).toFixed(1)}px) scale(${lerp(0.92, 1, cp).toFixed(3)})`;
++    const head = document.getElementById('s3Head');
++    head.classList.toggle('products', !intro);
++    document.getElementById('v-s3eye').style.opacity = '0';
++    document.getElementById('v-s3title').textContent = intro ? 'menus & posters' : 'products';
++    document.getElementById('s3Card').style.opacity = intro ? '0' : '1';
++    document.getElementById('s3Foot').style.opacity = intro ? '0' : '1';
++    const starts = [5.85, 7.05, 8.20, 9.35];
++    const cp = easeOutBack(seg(tau, starts[cIdx], starts[cIdx] + 0.38));
++    document.getElementById('s3Card').style.transform = `translateY(${((1-cp)*24).toFixed(1)}px) scale(${lerp(0.94,1,cp).toFixed(3)})`;
+     document.getElementById('v-cTitle').textContent = cards[cIdx].t;
+     document.getElementById('v-cSub').textContent = cards[cIdx].s;
+     document.getElementById('v-cYear').textContent = cards[cIdx].y;
+-    document.getElementById('s3Dots').innerHTML = [0,1,2].map(d => `<i class="${d === cIdx ? 'on' : ''}"></i>`).join('');
+-    // Dot travels cleanly across the card dot indicators
+-    dotX = 164 + cIdx * 16; dotY = 238; dotS = 0.85 + en * 0.25;
++    document.getElementById('s3Dots').innerHTML = [0,1,2,3].map(d => `<i class="${d===cIdx?'on':''}"></i>`).join('');
++    dotX = intro ? 180 : 278 - cIdx * 54;
++    dotY = intro ? 250 : 214 - Math.sin(seg(tau, starts[cIdx], starts[cIdx] + 0.6) * Math.PI) * 12;
++    dotS = 0.9 + en * 0.2;
+   } else if (idx === 3) {
+     // Scene 4: Dark Multiply / Split Editable Cards
+     const items = getSplitItems();
+-    const fallback = ['شعارات','هوية','3D','مونتاج'];
++    const fallback = ['Brand systems','Design systems','UI kits','Components'];
+     const pool = items.length ? items : fallback;
+-    const cnt = tau < 11.0 ? 1 : tau < 11.45 ? 2 : tau < 11.95 ? 4 : tau < 12.45 ? 8 : 16;
+-    const cols = cnt === 1 ? 1 : cnt <= 4 ? 2 : 4;
++    const cnt = tau < 11.25 ? 1 : tau < 11.75 ? 3 : tau < 12.20 ? 6 : 9;
++    const cols = cnt === 1 ? 1 : 3;
+     const g = document.getElementById('s4Grid');
+     g.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+     document.getElementById('s4Count').textContent = '×' + cnt;
+     g.innerHTML = Array.from({length: cnt}, (_, i) => {
+       const txt = pool[i % pool.length];
+-      return `<div class="s4-tile rtl-t ${i % 3 === 1 ? 'dark' : ''}">${esc(txt)}</div>`;
++      return `<div class="s4-tile ltr-t ${i % 3 === 1 ? 'dark' : ''}">${esc(txt)}</div>`;
+     }).join('');
+     const prog = seg(tau, 10.50, 13.40);
+     dotX = lerp(90, 270, prog); dotY = 172 - Math.sin(prog * Math.PI * 3) * 14; dotS = 0.9 + en * 0.2;
+   } else if (idx === 4) {
+     // Scene 5: Exponential Growth Curve + Climbing Stat
+     const p = easeOutExpo(seg(tau, 13.45, 16.0));
+-    const targetRaw = document.getElementById('inS5Val').value.trim() || '100%';
++    const targetRaw = document.getElementById('inS5Val').value.trim() || '$800K';
+     const numMatch = targetRaw.match(/[\d.]+/);
+-    const numVal = numMatch ? parseFloat(numMatch[0]) : 100;
+-    const suffix = targetRaw.replace(/[\d.]+/, '');
+-    const curVal = Math.round(numVal * p);
++    const numVal = numMatch ? parseFloat(numMatch[0]) : 800;
++    const prefix = numMatch ? targetRaw.slice(0, numMatch.index) : '$';
++    const suffix = numMatch ? targetRaw.slice(numMatch.index + numMatch[0].length) : 'K';
++    const milestone = tau < 14.10
++      ? 0.25 * easeOutExpo(seg(tau, 13.45, 14.0))
++      : tau < 15.10
++        ? 0.25 + 0.50 * easeOutExpo(seg(tau, 14.10, 15.0))
++        : 0.75 + 0.25 * easeOutExpo(seg(tau, 15.10, 16.0));
++    const curVal = Math.round(numVal * milestone);
+     const valEl = document.getElementById('s5Val');
+-    valEl.textContent = curVal + suffix;
+-    valEl.classList.toggle('hit', p > 0.85);
++    valEl.textContent = prefix + curVal + suffix;
++    valEl.classList.toggle('hit', milestone > 0.92);
+ 
+     const pathEl = document.getElementById('s5Path');
+     const len = pathEl.getTotalLength ? pathEl.getTotalLength() : 380;
+@@ -1183,38 +1194,56 @@
+     }
+     dotS = 1.05 + en * 0.25;
+   } else if (idx === 5) {
+-    // Scene 6: SINGLE Clean OFF → ON Transition (STAYS ON!)
+-    const isOn = tau >= 18.05;
+-    document.getElementById('ooTrack').classList.toggle('is-on', isOn);
+-    document.getElementById('ooLblOff').classList.toggle('active', !isOn);
+-    document.getElementById('ooLblOn').classList.toggle('active', isOn);
+-    document.getElementById('v-ooCap').style.opacity = easeOutExpo(seg(tau, 18.05, 18.60)).toFixed(3);
+-    const chips = getTools();
+-    document.getElementById('s6Chips').innerHTML = chips.map(c => `<span>${esc(c)}</span>`).join('');
+-    document.getElementById('s6Chips').style.opacity = easeOutExpo(seg(tau, 18.30, 18.90)).toFixed(3);
+-    // Dot travels from OFF side to ON knob and locks on!
+-    const sp = easeInOutCubic(seg(tau, 17.65, 18.18));
+-    dotX = lerp(151, 209, sp);
+-    dotY = 318 - Math.sin(sp * Math.PI) * 18;
+-    dotS = isOn ? 1.15 : 0.85;
++    // Scene 6: Design → Code, Claude Code, plugins and Jarvis.
++    const tools = getTools();
++    const phase = tau < 17.55 ? 0 : tau < 18.55 ? 1 : tau < 19.55 ? 2 : tau < 20.55 ? 3 : 4;
++    const feature = document.getElementById('s6Feature');
++    const caption = document.getElementById('v-ooCap');
++    document.getElementById('v-s6title').textContent = document.getElementById('inS6Title').value;
++    const captions = ['', document.getElementById('inOOTitle').value, tools[0] || 'Plugins & extensions', tools[1] || 'Jarvis', tools[2] || '1 designer'];
++    caption.textContent = captions[phase];
++    const chips = phase === 1 ? ['AI coding','Terminal','Workflow']
++      : phase === 2 ? ['Plugins','Extensions','Tools']
++      : phase === 3 ? ['Assistant','Automations'] : [];
++    document.getElementById('s6Chips').innerHTML = chips.map(x => `<span>${esc(x)}</span>`).join('');
++    const views = [
++      `<div class="s6-code-window"><b style="color:var(--tpl-accent)">DESIGN</b><i style="width:88%"></i><i style="width:62%"></i><i style="width:74%"></i></div>`,
++      `<div class="s6-code-window"><b style="color:var(--tpl-accent)">CLAUDE CODE</b><i style="width:84%"></i><i style="width:65%"></i><i style="width:91%"></i><i style="width:48%"></i></div>`,
++      `<div class="s6-plugin-grid"><span>Plugins</span><span>Extensions</span><span>Tools</span><span>Workflows</span></div>`,
++      `<div class="s6-chat"><b>JARVIS</b><span>Ready when you are.</span><span>Task completed ✓</span></div>`,
++      `<div style="width:24px;height:24px;border-radius:50%;background:var(--tpl-accent);box-shadow:0 0 34px var(--tpl-accent-glow)"></div>`
++    ];
++    feature.innerHTML = views[phase];
++    if (phase === 0) {
++      const q = easeInOutCubic(seg(tau,16.65,17.50));
++      dotX = lerp(78,282,q); dotY = 248 - Math.sin(q*Math.PI)*20;
++    } else if (phase === 1) {
++      dotX = 268; dotY = 232 - Math.sin(seg(tau,17.55,18.55)*Math.PI)*12;
++    } else if (phase === 2) {
++      const q = easeInOutCubic(seg(tau,18.55,19.55));
++      dotX = lerp(92,268,q); dotY = 254 - Math.sin(q*Math.PI)*14;
++    } else if (phase === 3) {
++      const q = easeInOutCubic(seg(tau,19.55,20.55));
++      dotX = lerp(105,250,q); dotY = 270 + Math.sin(q*Math.PI)*12;
++    } else {
++      dotX = 180; dotY = 380;
++    }
++    dotS = 0.95 + en * 0.18;
+   } else if (idx === 6) {
+-    // Scene 7: Geometric Matrix Multiplication → Morphs into Halftone Portrait!
++    // Scene 7: one designer becomes a growing team matrix.
+     const m1 = document.getElementById('inM1').value;
+     const m2 = document.getElementById('inM2').value;
+     const m3 = document.getElementById('inM3').value;
+-    const m4 = document.getElementById('inM4').value;
+     let lvl = 1, lbl = m1;
+-    if (tau >= 20.15 && tau < 20.85) { lvl = 4; lbl = m2; }
+-    else if (tau >= 20.85 && tau < 21.65) { lvl = 16; lbl = m2; }
+-    else if (tau >= 21.65 && tau < 22.50) { lvl = 48; lbl = m3; }
+-    else if (tau >= 22.50) { lvl = 120; lbl = m4; }
+-    document.getElementById('s7Badge').textContent = '×' + lvl;
++    if (tau >= 22.10 && tau < 22.45) { lvl = 16; lbl = m2; }
++    else if (tau >= 22.45 && tau < 23.00) { lvl = 48; lbl = m3; }
++    else if (tau >= 23.00) { lvl = 120; lbl = m4; }
++    document.getElementById('s7Badge').textContent = '';
+     document.getElementById('s7Label').textContent = lbl;
+-
+-    const cols = lvl === 1 ? 1 : lvl === 4 ? 2 : lvl === 16 ? 4 : lvl === 48 ? 6 : 10;
++    const cols = lvl === 1 ? 1 : lvl === 16 ? 4 : lvl === 48 ? 6 : 10;
+     const rows = Math.ceil(lvl / cols);
+-    const sz = lvl === 1 ? 26 : lvl === 4 ? 20 : lvl === 16 ? 14 : lvl === 48 ? 9 : 5.5;
+-    const morph = seg(tau, 22.90, 23.80);
++    const sz = lvl === 1 ? 24 : lvl === 16 ? 13 : lvl === 48 ? 8 : 5.5;
++    const morph = seg(tau, 23.00, 23.80);
+     const br = heroShape === 'circle' || heroShape === 'ring' ? '50%' : '2px';
+     let h = '';
+     for (let rr = 0; rr < rows; rr++) {
+@@ -1224,11 +1253,11 @@
+         const pullX = lerp(px, 180 + (px - 180) * 0.72, morph);
+         const pullY = lerp(py, 235 + (py - 280) * 0.72, morph);
+         const col = Math.hypot(px - 180, py - 280) < 60 ? 'var(--tpl-accent)' : 'rgba(241,245,249,0.92)';
+-        h += `<div style="position:absolute;left:${(pullX - sz/2).toFixed(1)}px;top:${(pullY - sz/2).toFixed(1)}px;width:${sz}px;height:${sz}px;border-radius:${br};background:${col};opacity:${(1 - morph * 0.45).toFixed(2)};"></div>`;
++        h += `<div style="position:absolute;left:${(pullX-sz/2).toFixed(1)}px;top:${(pullY-sz/2).toFixed(1)}px;width:${sz}px;height:${sz}px;border-radius:${br};background:${col};opacity:${(1-morph*0.45).toFixed(2)};"></div>`;
+       }
+     }
+     document.getElementById('s7Dots').innerHTML = h;
+-    dotX = 180; dotY = lerp(280, 120, easeInOutCubic(morph)); dotS = lerp(1.0, 0.7, morph);
++    dotX = 180; dotY = lerp(280,120,easeInOutCubic(morph)); dotS = lerp(1,0.7,morph);
+   } else {
+     // Scene 8: Pro Halftone Portrait + Dot Hops Over Every Closing Word!
+     const pp = easeOutExpo(seg(tau, 23.80, 24.55));
+@@ -1342,14 +1371,15 @@
+   document.getElementById('v-role').textContent = document.getElementById('inRole').value;
+   document.getElementById('v-s4title').textContent = document.getElementById('inS4Title').value;
+   document.getElementById('v-s5title').textContent = document.getElementById('inS5Title').value;
++  document.getElementById('v-s6title').textContent = document.getElementById('inS6Title').value;
+   document.getElementById('v-ooCap').textContent = document.getElementById('inOOTitle').value;
+   document.getElementById('v-endname').textContent = document.getElementById('inName').value;
+   document.getElementById('v-handle').textContent = document.getElementById('inHandle').value;
+   document.getElementById('v-s8tiny').textContent = `${document.getElementById('inNum').value}+ ${document.getElementById('inYearsSub').value}`;
+   renderAt(t);
+ }
+-['inHi','inName','inRole','inNum','inYearsSub','inRange','inS5Title','inS5Val','inOOTitle','inHook','inHandle','inTools',
+- 'c1Year','c1Title','c1Sub','c2Year','c2Title','c2Sub','c3Year','c3Title','c3Sub',
++['inHi','inName','inRole','inNum','inYearsSub','inRange','inS5Title','inS5Val','inS6Title','inOOTitle','inHook','inHandle','inTools',
++ 'c1Year','c1Title','c1Sub','c2Year','c2Title','c2Sub','c3Year','c3Title','c3Sub','c4Year','c4Title','c4Sub',
+  'inS4Title','inSplitItems','inM1','inM2','inM3','inM4','inShowEq','inShowGrid']
+  .forEach(id => document.getElementById(id).addEventListener('input', syncTexts));
+ 
+@@ -1443,7 +1473,7 @@
+ 
+ // Init
+ renderPalettes();
+-applyPalette(PALETTES[0]);
++applyPalette(PALETTES.find(p => p.id === 'reference') || PALETTES[0]);
+ loadPortrait(DEFAULT_HALFTONE, false);
+ renderAt(t);
+ </script>
+--- hamdy-motion-template-v18-ref-sync/README.md
++++ hamdy-motion-template-v18-ref-sync/README.md
+@@ -1,12 +1,34 @@
+-# استوديو قالب موشن حمدي V17 (GitHub + Vercel)
++# Hamdy Motion Template V18 — Reference Match
+ 
+-## أبرز التحديثات في V17
+-- **حركة Bang Motion موجّهة بمفاتيح زمنية (Keyframes)** بدلاً من التذبذب العشوائي ذهاباً وإياباً.
+-- **7 مشاهد مكتملة ومتزامنة مع الصوت المرجعي (`31.16s`):** البداية (`+Years`) ← الهوية والاسم ← مؤشرات الأثر ثلاثية الأبعاد مع انعكاس مرآة ← تضاعف البطاقات (`×1 → ×16`) ← مفتاح `ON/OFF` التفاعلي ← مصفوفة النقاط/المربعات ← البورتريه والختام.
+-- **حفظ كامل أبعاد الصورة المرفوعة (Zero Crop):** أي صورة يرفعها الزائر تُعرض كاملة بدون اقتصاص أو تمطيط، مع استبدال صورة حمدي الافتراضية تلقائياً.
+-- **هوية موقع حمدي في الأعلى + أيقونة احترافية (`favicon.svg`):** مع إبقاء الفيديو نفسه بعناصر هندسية محايدة (مربع مستدير / دائرة / معيّن / حلقة) دون استخدام شعار حمدي داخل الفيديو.
+-- **لوحات ألوان باردة وعصرية (6 ثيمات جاهزة + تخصيص حر):** افتراضي أزرق جليدي `#38BDF8` مع كحلي عميق `#0B2540`.
+-- **خط ثمانية + تمديد الكشيدة العربية الحي + دعم العربية (RTL) والإنجليزية (LTR).**
++قالب ويب تفاعلي يعيد بناء تسلسل الفيديو المرجعي عمودياً بنسبة 9:16، مع حركة النقطة البرتقالية نفسها كعنصر بصري قائد. مدة التايملاين 31.16 ثانية، متزامنة مع ملف الصوت المرجعي (31.118 ثانية). لا يحتاج المشروع إلى خطوة Build؛ إنه HTML/CSS/JavaScript مباشر.
+ 
+-## النشر على Vercel أو GitHub Pages
+-ارفع مجلد المشروع مباشرة إلى مستودع GitHub ثم اربطه بـ Vercel (لا يحتاج خطوات Build).
++## تسلسل المشاهد المطابق للفيديو
++
++1. **0.00–2.43s — 6+ years of design:** عدّاد السنوات داخل إطار هندسي، والنقطة البرتقالية تتحرك وتستقر على الإشارة.
++2. **2.43–5.10s — Name reveal:** ظهور `Hi, I'm` والاسم والوصف كلمة بكلمة، مع قفز النقطة فوق كل كلمة.
++3. **5.10–10.50s — Menus & Posters / Products:** عنوان القسم ثم بطاقات Warner Music وAmerican Express وFiserv وMacy's، مع تبديل زمني وحركة النقطة بين البطاقات.
++4. **10.50–13.40s — Systems:** انتقال إلى الخلفية الداكنة، ثم تكاثر وحدات النظام من بطاقة واحدة إلى شبكة متعددة البطاقات.
++5. **13.40–16.60s — FixelCloud:** منحنى نمو متصاعد والنقطة تركب رأس المسار، مع أرقام مرحلية `$200K` ثم `$600K` ثم `$800K`.
++6. **16.60–21.55s — Design → Code:** انتقالات متتابعة إلى Claude Code ثم Plugins & extensions ثم Jarvis، وصولاً إلى نقطة المصمم الواحد.
++7. **21.55–23.80s — Team / and growing:** نقطة واحدة تتوسع إلى مصفوفة فريق، ثم تتجمع النقاط تمهيداً للبورتريه.
++8. **23.80–31.16s — Halftone portrait:** بورتريه هافتون، ظهور عبارة `The next one is yours` كلمة بكلمة، ثم توقيع Hammad Mahmood.
++
++## أسلوب الحركة
++
++- نقطة برتقالية موجهة، وليست مؤشر فأرة عامّاً.
++- انتقالات `easeOutExpo` و`easeInOutCubic` و`easeOutBack`، وقفزات محسوبة فوق الكلمات.
++- نبضات حلقية عند نقاط الارتكاز، ومسار نمو SVG تتحرك النقطة على رأسه.
++- مصفوفة نقاط تتوسع ثم تتجمع قبل ظهور البورتريه.
++- ألوان المرجع الافتراضية: أسود/أوف وايت/برتقالي `#F8951D`، مع لوحات أخرى قابلة للاختيار.
++
++## التخصيص
++
++يمكن تعديل الاسم والوصف والسنوات، بطاقات الأعمال الأربع، عناصر الأنظمة، أرقام النمو، عناوين مشاهد الأدوات، نص الختام، التوقيع، الصورة، اللون، شكل النقطة والصوت. الصور المرفوعة تُعرض دون قص أو تمديد.
++
++## التحليل والاختبار
++
++تمت مراجعة الفيديو الأصلي من المستودع عبر أدوات Hamdy Motion / Remotion Studio، واستخراج إطارات زمنية موزعة على المقطع، ومقارنة تسلسلها مع المشاهد. لم يتم تنفيذ رندر فيديو نهائي؛ المعاينة هنا هي حركة القالب داخل المتصفح.
++
++## النشر
++
++اربط مجلد المشروع مباشرة بـ Vercel أو GitHub Pages. لا توجد تبعيات بناء مطلوبة.
