@@ -306,3 +306,15 @@ s = s.replace(
     1
 )
 p.write_text(s, encoding='utf-8')
+
+
+# Repair escaped newline and regex characters in the generated browser script.
+s = p.read_text(encoding='utf-8')
+s = s.replace(
+    "const hasWordTrack = idx >= 2 && idx <= 5;\\n  const impact",
+    """const hasWordTrack = idx >= 2 && idx <= 5;
+  const impact""",
+    1
+)
+s = s.replace("split(/\\\\\\\\s+/)", "split(/\\\\s+/)", 1)
+p.write_text(s, encoding='utf-8')
