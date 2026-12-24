@@ -131,3 +131,110 @@ s=re.sub(r'    // Scene 6: SINGLE Clean OFF.*?  \} else if \(idx === 6\) \{', ''
     dotS=1.0+en*0.25;
   } else if (idx === 6) {''',s,count=1,flags=re.S)
 p.write_text(s,encoding='utf-8')
+
+
+# ── V19 motion pass: continuous glossy ball, bounce physics and word-hit pulses ──
+s = p.read_text(encoding='utf-8')
+
+def replace_once(source, old, new, label):
+    if old not in source:
+        raise SystemExit('Motion upgrade could not find expected source: ' + label)
+    return source.replace(old, new, 1)
+
+s, css_count = re.subn(
+    r"  #hero-geo \{.*?\n  \}\n  #geo-ring \{.*?\n  \}",
+    """  #hero-geo {
+    position: absolute; left: 0; top: 0; z-index: 82; pointer-events: none;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 24%, #FFFFFF 0%, #FFFFFF 7%, var(--tpl-accent) 29%, var(--tpl-accent) 57%, #07314B 100%);
+    box-shadow: 0 0 24px var(--tpl-accent-glow), inset -4px -5px 8px rgba(0,0,0,.30), inset 3px 3px 7px rgba(255,255,255,.72);
+    will-change: transform, opacity;
+  }
+  #geo-ring {
+    position: absolute; left: 0; top: 0; z-index: 78; pointer-events: none;
+    width: 42px; height: 42px; opacity: 0;
+    border: 2px solid var(--tpl-accent); border-radius: 50%;
+    box-shadow: 0 0 16px var(--tpl-accent-glow);
+    will-change: transform, opacity;
+  }""",
+    s,
+    count=1,
+    flags=re.S
+)
+if css_count != 1:
+    raise SystemExit('Motion upgrade could not replace the ball CSS block')
+
+s = replace_once(
+    s,
+    "      const hop = Math.sin(p * Math.PI) * 32;",
+    "      const hop = Math.sin(p * Math.PI) * 48;",
+    "word hop arc"
+)
+s = replace_once(
+    s,
+    "  let dotX = 180, dotY = 300, dotS = 1.0, dotOp = 1;",
+    "  let dotX = 180, dotY = 300, dotS = 1.0, dotOp = 1, wordHit = 0;",
+    "ball hit state"
+)
+s = replace_once(
+    s,
+    """    dotX = hop.x; dotY = hop.y; dotS = 1.0 + en * 0.25;
+    // Update pulse triggers dynamically
+    if (allCount > 0 && Math.abs(tau - (times[times.length - 1])) < 0.04) dotS = 1.4;""",
+    """    dotX = hop.x; dotY = hop.y;
+    wordHit = times.reduce((hit, at) => Math.max(hit, Math.max(0, 1 - Math.abs(tau - at) / 0.16)), 0);
+    dotS = 1.0 + en * 0.16 + wordHit * 0.34;""",
+    "per-word bounce impact"
+)
+s = replace_once(
+    s,
+    "    dotX = hop.x; dotY = hop.y; dotS = 0.85 + en * 0.2;",
+    """    dotX = hop.x; dotY = hop.y;
+    wordHit = times.reduce((hit, at) => Math.max(hit, Math.max(0, 1 - Math.abs(tau - at) / 0.16)), 0);
+    dotS = 0.9 + en * 0.14 + wordHit * 0.32;""",
+    "closing word bounce impact"
+)
+s = replace_once(
+    s,
+    "  heroGeo.style.background = heroShape === 'ring' ? 'transparent' : 'var(--tpl-accent)';",
+    """  heroGeo.style.background = heroShape === 'ring' ? 'transparent' : heroShape === 'circle'
+    ? 'radial-gradient(circle at 30% 24%, #FFFFFF 0%, #FFFFFF 7%, var(--tpl-accent) 29%, var(--tpl-accent) 57%, #07314B 100%)'
+    : 'var(--tpl-accent)';
+  heroGeo.style.boxShadow = heroShape === 'circle'
+    ? '0 0 24px var(--tpl-accent-glow), inset -4px -5px 8px rgba(0,0,0,.30), inset 3px 3px 7px rgba(255,255,255,.72)'
+    : '0 0 22px var(--tpl-accent-glow)';""",
+    "glossy ball shading"
+)
+s = replace_once(
+    s,
+    """  const rot = heroShape === 'diamond' ? 45 : 0;
+  heroGeo.style.opacity = dotOp.toFixed(3);
+  heroGeo.style.transform = \`translate(\${(dotX - 8).toFixed(1)}px, \${(dotY - 8).toFixed(1)}px) rotate(\${rot}deg) scale(\${dotS.toFixed(3)})\`;""",
+    """  const sceneStart = [0, 2.43, 5.10, 10.50, 13.40, 16.60, 19.70, 23.80][idx];
+  const sceneElapsed = Math.max(0, tau - sceneStart);
+  const bouncePhase = (sceneElapsed / 0.72) % 1;
+  const bounceArc = Math.sin(Math.PI * bouncePhase);
+  const impact = (idx === 1 || idx === 7) ? 0 : Math.pow(Math.max(0, 1 - Math.min(bouncePhase, 1 - bouncePhase) / 0.15), 2);
+  if (idx !== 1 && idx !== 7) {
+    dotY -= bounceArc * 38;
+    dotX += Math.sin(sceneElapsed * 3.2) * 10;
+  }
+  const scaleX = dotS * (1 + impact * 0.24 + wordHit * 0.16 - bounceArc * 0.05);
+  const scaleY = dotS * (1 - impact * 0.22 - wordHit * 0.10 + bounceArc * 0.13);
+  const rot = heroShape === 'diamond' ? 45 : 0;
+  heroGeo.style.opacity = dotOp.toFixed(3);
+  heroGeo.style.transform = \`translate(\${(dotX - 13).toFixed(1)}px, \${(dotY - 13).toFixed(1)}px) rotate(\${rot}deg) scaleX(\${scaleX.toFixed(3)}) scaleY(\${scaleY.toFixed(3)})\`;""",
+    "continuous bounce and squash-stretch"
+)
+s = replace_once(
+    s,
+    """  geoRing.style.opacity = rOp.toFixed(3);
+  geoRing.style.transform = \`translate(\${(dotX - 11).toFixed(1)}px, \${(dotY - 11).toFixed(1)}px) rotate(\${rot}deg) scale(\${rSc.toFixed(2)})\`;""",
+    """  rOp = Math.max(rOp, wordHit * 0.86, impact * 0.5);
+  rSc = Math.max(rSc, 0.7 + wordHit * 2.5, 0.7 + impact * 2.0);
+  geoRing.style.opacity = rOp.toFixed(3);
+  geoRing.style.transform = \`translate(\${(dotX - 21).toFixed(1)}px, \${(dotY - 21).toFixed(1)}px) rotate(\${rot}deg) scale(\${rSc.toFixed(2)})\`;""",
+    "impact shockwave"
+)
+
+p.write_text(s, encoding='utf-8')
