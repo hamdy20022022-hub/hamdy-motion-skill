@@ -296,3 +296,13 @@ s = s.replace(
     1
 )
 p.write_text(s, encoding='utf-8')
+
+
+# Ensure generic bounce is skipped when the ball is following a word track.
+s = p.read_text(encoding='utf-8')
+s = s.replace(
+    "  const impact = (idx === 1 || idx === 7) ? 0 : Math.pow(Math.max(0, 1 - Math.min(bouncePhase, 1 - bouncePhase) / 0.15), 2);",
+    "  const hasWordTrack = idx >= 2 && idx <= 5;\n  const impact = (idx === 1 || idx === 7 || hasWordTrack) ? 0 : Math.pow(Math.max(0, 1 - Math.min(bouncePhase, 1 - bouncePhase) / 0.15), 2);",
+    1
+)
+p.write_text(s, encoding='utf-8')
