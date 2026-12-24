@@ -129,5 +129,5 @@ s=re.sub(r'    // Scene 6: SINGLE Clean OFF.*?  \} else if \(idx === 6\) \{', ''
     else if (phase === 3) { const q=easeInOutCubic(seg(tau,19.55,20.55)); dotX=lerp(268,180,q); dotY=232-Math.sin(q*Math.PI)*18; }
     else { dotX=180; dotY=250; }
     dotS=1.0+en*0.25;
-  \\} else if (idx === 6) \\{''',s,count=1,flags=re.S)
+  } else if (idx === 6) {''',s,count=1,flags=re.S)
 p.write_text(s,encoding='utf-8')
