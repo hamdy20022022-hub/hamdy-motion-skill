@@ -1571,7 +1571,7 @@ function hmTranslate(language){
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const list=[];
  while(walker.nextNode())list.push(walker.currentNode);
  list.forEach(node=>{const raw=node.nodeValue.trim();if(!raw)return;if(node.__hmOriginal===undefined)node.__hmOriginal=node.nodeValue;const original=node.__hmOriginal.trim();const leading=node.__hmOriginal.match(/^\s*/)[0],trailing=node.__hmOriginal.match(/\s*$/)[0];node.nodeValue=leading+(english?(hmI18n[original]||original):original)+trailing;});
- document.querySelectorAll('input[placeholder],input[value],textarea[placeholder],button[title]').forEach(el=>{['placeholder','value','title'].forEach(attr=>{if(!el.hasAttribute(attr))return;const key='hmOrig'+attr;if(el.dataset[key]===undefined)el.dataset[key]=el.getAttribute(attr);const original=el.dataset[key];if(hmI18n[original])el.setAttribute(attr,english?hmI18n[original]:original);});});
+ document.querySelectorAll('input[placeholder],input[value],textarea[placeholder],button[title]').forEach(el=>{['placeholder','value','title'].forEach(attr=>{if(!el.hasAttribute(attr))return;const key='hmOrig'+attr;if(el.dataset[key]===undefined)el.dataset[key]=el.getAttribute(attr);const original=el.dataset[key];if(hmI18n[original]){const translated=english?hmI18n[original]:original;el.setAttribute(attr,translated);if(attr==='value'&&'value' in el)el.value=translated;}});});if(typeof syncTexts==='function')syncTexts();
  document.documentElement.lang=language;document.documentElement.dir=english?'ltr':'rtl';
  document.title=english?'Hamdy Motion Studio V20 — Pro Motion Template':'استوديو موشن حمدي V20 — قالب احترافي';
  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
