@@ -237,3 +237,62 @@ if ring_count != 1:
     raise SystemExit('Motion upgrade could not replace the shockwave transform block')
 
 p.write_text(s, encoding='utf-8')
+
+
+# ── Word-by-word kinetic typography: the ball lands on each heading word ──
+s = p.read_text(encoding='utf-8')
+anchor = "  // Apply Hero Dot Style & Transform"
+if anchor not in s:
+    raise SystemExit('Word timing upgrade could not find the hero transform anchor')
+word_motion = """  // The ball leads the headline: one landing, one revealed word.
+  const animateHeading = (elementId, rawText, startAt, stepAt) => {
+    const el = document.getElementById(elementId);
+    if (!el || !rawText || !rawText.trim()) return;
+    const words = rawText.trim().split(/\\\\s+/).filter(Boolean);
+    el.innerHTML = buildWordsHtml(rawText, 'ball-word', tau, startAt, stepAt, true);
+    const times = words.map((_, i) => startAt + i * stepAt);
+    const hop = hopAboveWord(el, '.ball-word', times, tau, dotX, dotY);
+    dotX = hop.x; dotY = hop.y;
+    wordHit = times.reduce((hit, at) => Math.max(hit, Math.max(0, 1 - Math.abs(tau - at) / 0.16)), 0);
+    dotS = 1.0 + en * 0.14 + wordHit * 0.32;
+    const lastAt = times[times.length - 1] + 0.42;
+    if (tau > lastAt) {
+      const drift = tau - lastAt;
+      dotX += Math.sin(drift * 4.4) * 28;
+      dotY -= Math.abs(Math.sin(drift * 5.2)) * 24;
+    }
+  };
+  if (idx === 2) {
+    const title = document.getElementById('v-s3title');
+    const raw = title.dataset.ballText || title.textContent.trim();
+    title.dataset.ballText = raw;
+    animateHeading('v-s3title', raw, 5.32, 0.30);
+  } else if (idx === 3) {
+    const title = document.getElementById('v-s4title');
+    const raw = title.dataset.ballText || title.textContent.trim();
+    title.dataset.ballText = raw;
+    animateHeading('v-s4title', raw, 10.72, 0.27);
+  } else if (idx === 4) {
+    const title = document.getElementById('v-s5title');
+    const raw = title.dataset.ballText || title.textContent.trim();
+    title.dataset.ballText = raw;
+    animateHeading('v-s5title', raw, 13.62, 0.27);
+  } else if (idx === 5) {
+    const raw = document.getElementById('inS6Title').value;
+    animateHeading('v-s6title', raw, 16.82, 0.26);
+  }
+"""
+s = s.replace(anchor, word_motion + anchor, 1)
+
+# Do not layer a second generic jump over a word-following trajectory.
+s = s.replace(
+    "  const impact = (idx === 1 || idx === 7) ? 0 : Math.pow(Math.max(0, 1 - Math.min(bouncePhase, 1 - bouncePhase) / 0.15), 2);",
+    "  const hasWordTrack = idx >= 2 && idx <= 5;\\n  const impact = (idx === 1 || idx === 7 || hasWordTrack) ? 0 : Math.pow(Math.max(0, 1 - Math.min(bouncePhase, 1 - bouncePhase) / 0.15), 2);",
+    1
+)
+s = s.replace(
+    "  if (idx !== 1 && idx !== 7) {",
+    "  if (idx !== 1 && idx !== 7 && !hasWordTrack) {",
+    1
+)
+p.write_text(s, encoding='utf-8')
